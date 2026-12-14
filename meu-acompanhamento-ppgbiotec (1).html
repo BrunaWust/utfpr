@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Meu acompanhamento — PPGBIOTEC UTFPR</title>
+<style>
+:root{
+--y:#FFC600;--y2:#EBB300;--ybg:#FFF8D9;--yln:#FFE27A;
+--ink:#151515;--ink2:#3a3936;--mut:#6d6b66;--mut2:#9a978f;--bd:#e9e7e1;--bd2:#d9d6ce;--soft:#f7f6f2;
+--ok:#18794e;--okbg:#e7f5ed;--blue:#1f5fa8;--bluebg:#e9f1fb;--amb:#8a5a00;--ambbg:#fdf1d8;--bad:#b42318;--badbg:#fdecea;--org:#b54708;--orgbg:#fef0e6;--pl:#4b5563;--plbg:#eff1f4;--pur:#5b3fa8;--purbg:#f1edfb}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink)}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
+a{color:var(--blue)}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+.topline{height:5px;background:var(--y)}
+.app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:calc(100vh - 5px)}
+/* sidebar */
+aside{border-right:1px solid var(--bd);background:#fff;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;padding:22px 16px 18px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px 18px}
+.mark{width:38px;height:38px;border-radius:9px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.mark span{width:16px;height:16px;background:var(--y);border-radius:3px;display:block}
+.brand b{display:block;font-size:16px;letter-spacing:.02em}
+.brand small{display:block;color:var(--mut);font-size:12px;margin-top:-2px}
+.me{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:16px}
+.me .nm{font-weight:600;font-size:14px;line-height:1.3}
+.me .sb{font-size:12px;color:var(--mut);margin-top:2px}
+.seg{display:flex;background:var(--soft);border-radius:9px;padding:3px;gap:3px;margin-top:10px}
+.seg button{flex:1;border:0;background:none;padding:6px 8px;border-radius:7px;cursor:pointer;font-size:13px;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--bd)}
+.menu{display:flex;flex-direction:column;gap:2px}
+.menu .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut2);padding:12px 10px 4px}
+.menu a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;text-decoration:none;color:var(--ink2);font-size:14px;position:relative}
+.menu a svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;color:var(--mut)}
+.menu a:hover{background:var(--soft)}
+.menu a.on{background:var(--ybg);color:var(--ink);font-weight:600}
+.menu a.on svg{color:var(--ink)}
+.menu a.on::before{content:"";position:absolute;left:-16px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--y)}
+.menu .cnt{margin-left:auto;font-size:11px;background:var(--soft);color:var(--mut);border-radius:999px;padding:1px 8px;font-weight:500}
+.menu a.on .cnt{background:#fff}
+.menu .cnt:empty{display:none}
+.side-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--bd);display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.side-foot button{border:1px solid var(--bd);background:#fff;border-radius:8px;padding:6px 8px;font-size:12px;cursor:pointer;color:var(--ink2)}
+.side-foot button:hover{background:var(--soft)}
+.side-foot .note{grid-column:1/-1;font-size:11px;color:var(--mut2);line-height:1.4;margin-top:4px}
+/* main */
+main{padding:30px 40px 80px;max-width:1180px;width:100%}
+.vh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.vh h1{font-size:26px;font-weight:700;margin:0;letter-spacing:-.01em}
+.vh p{margin:4px 0 0;color:var(--mut);font-size:14px;max-width:720px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.kicker::before{content:"";width:18px;height:4px;background:var(--y);border-radius:2px}
+.view{display:none}.view.on{display:block}
+h2.sec{font-size:16px;font-weight:650;margin:28px 0 10px;display:flex;align-items:center;gap:8px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:18px 20px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.stat .l{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.stat .v{font-size:30px;font-weight:700;margin:4px 0 10px;letter-spacing:-.02em;line-height:1.1}
+.stat .v small{font-size:15px;color:var(--mut);font-weight:400;letter-spacing:0}
+.stat .s{font-size:12px;color:var(--mut);margin-top:8px}
+.stat.hl{background:var(--ybg);border-color:var(--yln)}
+.bar{height:8px;background:#efede8;border-radius:5px;overflow:hidden;display:flex}
+.bar span{height:100%;transition:width .3s}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut);font-weight:500}
+input[type=text],input[type=month],input[type=date],input[type=number],input[type=url],input[type=search],select,textarea{border:1px solid var(--bd2);background:#fff;border-radius:9px;padding:8px 11px;font-size:14px;width:100%;font-weight:400}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ybg);border-color:var(--y2)}
+.btn{border:1px solid var(--bd2);background:#fff;border-radius:9px;padding:8px 14px;cursor:pointer;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--y);border-color:var(--y);color:var(--ink);font-weight:600}
+.btn.pri:hover{background:var(--y2);border-color:var(--y2)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs{display:inline-flex;gap:4px;background:var(--soft);padding:4px;border-radius:10px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:6px 12px;border-radius:7px;cursor:pointer;font-size:13px;color:var(--mut)}
+.tabs button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--bd)}
+.pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;white-space:nowrap;font-weight:500}
+.p-ok{background:var(--okbg);color:var(--ok)}.p-blue{background:var(--bluebg);color:var(--blue)}.p-amb{background:var(--ambbg);color:var(--amb)}.p-bad{background:var(--badbg);color:var(--bad)}.p-pl{background:var(--plbg);color:var(--pl)}.p-org{background:var(--orgbg);color:var(--org)}.p-pur{background:var(--purbg);color:var(--pur)}.p-y{background:var(--ybg);color:#6b4d00}
+.alert{border-radius:12px;padding:11px 14px;font-size:14px;margin-top:10px;display:flex;gap:10px;align-items:flex-start;background:var(--ybg);border:1px solid var(--yln);color:#4d3800}
+.alert b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--y);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.step{padding:16px;border-right:1px solid var(--bd);position:relative;background:#fff}
+.step:last-child{border-right:0}
+.step .n{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:var(--soft);color:var(--mut);margin-bottom:10px;border:1px solid var(--bd)}
+.step.done .n{background:var(--y);color:var(--ink);border-color:var(--y)}
+.step.done{background:#fffdf3}
+.step .t{font-weight:600;font-size:14px;line-height:1.3}
+.step .d{font-size:12px;color:var(--mut);margin-top:4px}
+.tbl{border:1px solid var(--bd);border-radius:14px;overflow:auto;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:12px;padding:10px 12px;border-bottom:1px solid var(--bd);background:var(--soft);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--bd);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr.done td{background:#fffdf3}
+td select,td input[type=text]{padding:5px 8px;font-size:13px;border-radius:7px}
+.nm{font-weight:600}.cd{font-size:12px;color:var(--mut)}
+.tag{font-size:12px;padding:3px 8px;border-radius:7px;white-space:nowrap;border:0!important;width:auto!important}
+.tob{background:var(--ink);color:#fff}.top{background:var(--soft);color:var(--ink2)}
+.st-concluida{background:var(--okbg)!important;color:var(--ok);border-color:transparent!important}
+.st-cursando{background:var(--bluebg)!important;color:var(--blue);border-color:transparent!important}
+.st-planejada{background:var(--plbg)!important;color:var(--pl);border-color:transparent!important}
+.st-reprovada{background:var(--badbg)!important;color:var(--bad);border-color:transparent!important}
+.warn{color:var(--bad);font-size:12px}
+.note{font-size:13px;color:var(--mut)}
+.mini{font-size:12px;color:var(--mut)}
+.chk{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bd);cursor:pointer}
+.chk:last-child{border-bottom:0}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink);flex:none;cursor:pointer}
+.chk .t{font-size:14px}
+.chk .w{font-size:12px;color:var(--mut)}
+.chk.on .t{color:var(--mut2);text-decoration:line-through}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
+.ch strong{font-size:15px}
+.x{border:0;background:none;cursor:pointer;color:var(--mut);font-size:13px;padding:4px 8px;border-radius:7px}
+.x:hover{background:var(--soft);color:var(--ink)}
+.x.del:hover{background:var(--badbg);color:var(--bad)}
+.formcard{border:1px solid var(--yln);background:#fffdf5;border-radius:14px;padding:18px 20px;margin-bottom:14px;display:none}
+.formcard.open{display:block}
+.span2{grid-column:span 2}.full{grid-column:1/-1}
+.ent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:14px 18px;border-bottom:1px solid var(--bd)}
+.ent:last-child{border-bottom:0}
+.ent .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);margin-top:4px}
+.ent .obs{grid-column:1/-1;font-size:13px;background:var(--soft);border-radius:9px;padding:8px 12px;color:var(--ink2);white-space:pre-wrap}
+.ent .act{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.empty{text-align:center;color:var(--mut);padding:28px}
+.prazo .big{font-size:24px;font-weight:700;margin:4px 0 10px}
+.mobilebar{display:none}
+.reqgrid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:18px;align-items:start}
+.reqopts{display:grid;grid-template-columns:1fr;gap:2px;margin:6px 0 10px}
+.reqopts label{display:flex;gap:8px;align-items:center;font-size:13px;padding:3px 0;cursor:pointer}
+.reqopts input{accent-color:var(--ink);width:16px;height:16px}
+.paper{background:var(--soft);border-radius:14px;padding:18px;overflow:auto}
+.sheet{width:760px;min-height:1050px;background:#fff;margin:0 auto 18px;padding:34px 40px;border:1px solid var(--bd);font-family:Arial,Helvetica,sans-serif;color:#000;font-size:12.5px;line-height:1.35}
+.sheet .hd{display:flex;gap:14px;align-items:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:14px}
+.sheet .hd .lg{font-weight:800;font-size:22px;letter-spacing:.02em;border:2px solid #000;padding:2px 8px}
+.sheet .hd div{font-size:11px;line-height:1.3}
+.sheet .ln{display:flex;gap:8px;align-items:flex-end;margin:6px 0}
+.sheet .ln b{font-weight:400;min-width:48px}
+.sheet .ln span{flex:1;border-bottom:1px solid #000;padding:0 4px 1px;min-height:18px}
+.sheet .box{border:1px solid #000;padding:8px 10px;margin:12px 0}
+.sheet .cbrow{display:flex;flex-wrap:wrap;gap:6px 22px;margin:5px 0;font-size:11px}
+.sheet .cb{display:inline-flex;align-items:center;gap:5px}
+.sheet .cb i{display:inline-flex;width:13px;height:13px;border:1px solid #000;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;line-height:1}
+.sheet .opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:10.5px;margin:10px 0}
+.sheet .opts .cb small{width:14px;text-align:right;font-size:9px}
+.sheet .lines{border-top:1px solid #000;margin-top:6px}
+.sheet .lines p{margin:0;border-bottom:1px solid #000;min-height:22px;padding:3px 2px;white-space:pre-wrap}
+.sheet h4{text-align:center;font-size:12.5px;margin:16px 0 4px;text-decoration:underline}
+.sheet h4 em{font-weight:700}
+.sheet .foot{display:grid;grid-template-columns:2fr 1.1fr;border:1px solid #000;margin-top:22px}
+.sheet .foot>div{padding:10px 12px}
+.sheet .foot>div+div{border-left:1px solid #000}
+.sheet .sig{border-top:1px solid #000;text-align:center;margin-top:44px;padding-top:3px;font-size:11px}
+.sheet table{font-size:11px;border-collapse:collapse;width:100%}
+.sheet th,.sheet td{border:1px solid #000;padding:4px 6px;vertical-align:top;background:#fff;color:#000;font-weight:400;white-space:normal}
+.sheet th{font-weight:700;background:#f2f2f2}
+.sheet .tot td{font-weight:700}
+@media (max-width:1200px){.reqgrid{grid-template-columns:1fr}}
+@media (max-width:900px){
+.app{grid-template-columns:1fr}
+aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--bd);padding:14px}
+.me{margin-bottom:10px}
+.menu{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px}
+.menu .lbl{display:none}
+.menu a{white-space:nowrap;padding:7px 10px}
+.menu a.on::before{display:none}
+.side-foot{display:none}
+main{padding:22px 16px 60px}
+.span2{grid-column:auto}
+.steps{grid-template-columns:1fr 1fr}
+.step{border-bottom:1px solid var(--bd)}
+}
+@media print{@page{size:A4;margin:10mm}
+body.printreq main>section{display:none!important}body.printreq #v-requerimento{display:block!important}
+body.printreq #v-requerimento>*:not(.reqgrid){display:none!important}body.printreq .reqgrid{display:block}body.printreq .reqgrid>.card{display:none!important}
+body.printreq .paper{background:none;padding:0}body.printreq .sheet{border:0;margin:0;padding:0;width:auto;min-height:0;break-after:page}
+aside,.noprint,.topline{display:none!important}.app{display:block}.view{display:block!important;break-before:page}.view:first-of-type{break-before:auto}main{padding:0}.formcard{display:none!important}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<div class="app">
+<aside>
+<div class="brand"><div class="mark"><span></span></div><div><b>PPGBIOTEC</b><small>UTFPR · Dois Vizinhos e Ponta Grossa</small></div></div>
+<div class="me"><div class="nm" id="sNome">—</div><div class="sb" id="sSub"></div>
+<div class="seg" id="lv"><button data-v="M">Mestrado</button><button data-v="D">Doutorado</button></div></div>
+<nav class="menu" id="menu">
+<div class="lbl">Visão geral</div>
+<a href="#painel" data-v="painel"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Painel</a>
+<a href="#dados" data-v="dados"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>Meus dados</a>
+<div class="lbl">Curso</div>
+<a href="#disciplinas" data-v="disciplinas"><svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Disciplinas<span class="cnt" id="cDisc"></span></a>
+<a href="#proficiencia" data-v="proficiencia" id="mProf"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/></svg>Proficiência</a>
+<a href="#producao" data-v="producao"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>Publicações e atividades<span class="cnt" id="cProd"></span></a>
+<div class="lbl">Pesquisa</div>
+<a href="#entregas" data-v="entregas"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Entregas ao orientador<span class="cnt" id="cEnt"></span></a>
+<a href="#documentos" data-v="documentos"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></svg>Documentos<span class="cnt" id="cDocs"></span></a>
+<a href="#requerimento" data-v="requerimento"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>Requerimento geral</a>
+<a href="#regras" data-v="regras"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Regras do programa</a>
+</nav>
+<div class="side-foot">
+<button id="exp">Exportar backup</button><button id="imp">Importar backup</button>
+<button id="csv">Baixar CSV</button><button id="prt">Imprimir</button>
+<div class="note">Salvo neste navegador. Exporte um backup de vez em quando.</div>
+<input type="file" id="file" accept=".json" hidden>
+</div>
+</aside>
+
+<main>
+<!-- PAINEL -->
+<section class="view" id="v-painel">
+<div class="vh"><div><div class="kicker" id="pKick">Mestrado em Biotecnologia</div><h1 id="hello">Olá!</h1><p id="pSub"></p></div></div>
+<div class="grid g4" id="stats"></div>
+<div id="alerts"></div>
+<h2 class="sec">Trajetória até o diploma</h2>
+<div class="steps" id="steps"></div>
+<h2 class="sec">Prazos</h2>
+<div class="grid g3" id="prazos"></div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><div class="ch"><strong>Entregas ao orientador</strong><a href="#entregas" class="x">Ver todas →</a></div><div id="pEnt"></div></div>
+<div class="card"><div class="ch"><strong>Próximos passos</strong><a href="#documentos" class="x">Checklist →</a></div><div id="pNext"></div></div>
+</div>
+</section>
+
+<!-- DADOS -->
+<section class="view" id="v-dados">
+<div class="vh"><div><div class="kicker">Perfil</div><h1>Meus dados</h1><p>Nome, usuário, Lattes, ORCID e e-mail valem para mestrado e doutorado. O resto é de cada nível. Os prazos são calculados a partir do mês de ingresso.</p></div></div>
+<div class="card">
+<div class="grid g4">
+<label class="f span2">Nome completo<input type="text" data-k="perfil.nome"></label>
+<label class="f">RA<input type="text" data-k="perfil.ra"></label>
+<label class="f">Usuário do Sistema Acadêmico<input type="text" data-k="perfil.usuario"></label>
+<label class="f">Vínculo<select data-k="perfil.vinculo"><option value="">—</option><option value="especial">Aluna especial</option><option value="regular">Aluna regular</option></select></label>
+<label class="f">Ingresso (mês/ano)<input type="month" data-k="perfil.ingresso"></label>
+<label class="f">Matriz<input type="text" data-k="perfil.matriz"></label>
+<label class="f">Campus<select data-k="perfil.campus"><option value="">—</option><option>Dois Vizinhos</option><option>Ponta Grossa</option></select></label>
+</div>
+<h2 class="sec" style="margin-top:22px">Pesquisa</h2>
+<div class="grid g4">
+<label class="f">Orientador(a)<input type="text" data-k="perfil.orientador"></label>
+<label class="f">Coorientador(a)<input type="text" data-k="perfil.coorientador"></label>
+<label class="f span2">Título do projeto<input type="text" data-k="perfil.projeto"></label>
+<label class="f">Bolsa<select data-k="perfil.bolsa"><option value="">Sem bolsa</option><option value="CAPES">CAPES</option><option value="CNPq">CNPq</option><option value="Fundação Araucária">Fundação Araucária</option><option value="Outra">Outra</option></select></label>
+</div>
+<h2 class="sec" style="margin-top:22px">Currículo e contato</h2>
+<div class="grid g4">
+<label class="f">Currículo Lattes (link)<input type="url" data-k="perfil.lattes" placeholder="http://lattes.cnpq.br/..."></label>
+<label class="f">ORCID<input type="text" data-k="perfil.orcid" placeholder="0000-0000-0000-0000"></label>
+<label class="f">Lattes e ORCID no Sistema Acadêmico?<select data-k="perfil.lattesSA"><option value="">Ainda não</option><option value="sim">Sim, informados</option></select></label>
+<label class="f">E-mail<input type="text" data-k="perfil.email"></label>
+</div>
+</div>
+</section>
+
+<!-- DISCIPLINAS -->
+<section class="view" id="v-disciplinas">
+<div class="vh"><div><div class="kicker">Curso</div><h1>Disciplinas</h1><p id="dLead">Você precisa de 20 créditos em disciplinas, não de todas elas. Contam as concluídas com frequência mínima de 75% e conceito pelo menos C.</p></div></div>
+<div class="grid g4" id="dStats" style="margin-bottom:14px"></div>
+<div class="card" id="dPlan" style="margin-bottom:16px"></div>
+<div class="row noprint" style="margin-bottom:12px">
+<div class="tabs" id="fl"><button data-v="mine" class="on">Minhas</button><button data-v="all">Todas</button><button data-v="ob">Obrigatórias</button><button data-v="op">Optativas</button></div>
+<input type="search" id="q" placeholder="Buscar disciplina ou código" style="flex:1;min-width:200px;width:auto">
+</div>
+<div class="tbl"><table>
+<thead><tr><th>Disciplina</th><th>Conta como</th><th>CH</th><th>Créd.</th><th>Status</th><th>Semestre</th><th>MF</th><th>Conceito</th><th>Freq (%)</th></tr></thead>
+<tbody id="tb"></tbody></table></div>
+</section>
+
+<!-- PROFICIÊNCIA -->
+<section class="view" id="v-proficiencia">
+<div class="vh"><div><div class="kicker">Curso</div><h1>Proficiência em língua inglesa</h1><p>Aprovação em prova de inglês de instituição reconhecida (guia do mestrado). A validação é pedida pelo Requerimento geral, marcando "Validação de suficiência/proficiência em língua inglesa".</p></div></div>
+<div class="card">
+<div class="grid g3">
+<label class="f">Situação<select data-k="prof.st"><option value="">Ainda não fiz</option><option value="agendada">Prova agendada</option><option value="aprovado">Aprovada, falta validar</option><option value="validada">Validada pela coordenação</option><option value="reprovado">Reprovada, refazer</option></select></label>
+<label class="f">Prova / exame<input type="text" data-k="prof.prova" placeholder="TOEFL ITP, prova da UTFPR..."></label>
+<label class="f">Instituição<input type="text" data-k="prof.inst"></label>
+<label class="f">Data<input type="date" data-k="prof.data"></label>
+<label class="f">Nota / resultado<input type="text" data-k="prof.nota"></label>
+<label class="f">Nº do requerimento / SEI<input type="text" data-k="prof.sei"></label>
+</div>
+</div>
+</section>
+
+<!-- PRODUÇÃO -->
+<section class="view" id="v-producao">
+<div class="vh"><div><div class="kicker">Curso</div><h1>Publicações e atividades</h1><p>Créditos pela tabela do Anexo I da Resolução 23/2024. São necessários 4 créditos complementares; o que passar disso fica contado aqui como sua produção.</p></div>
+<button class="btn pri noprint" id="pNew">+ Novo item</button></div>
+<div class="grid g4" id="prodStats" style="margin-bottom:16px"></div>
+<div class="formcard" id="form">
+<div class="ch"><strong id="formTit">Novo item</strong><span class="mini" id="formRule"></span></div>
+<div class="grid g4" style="margin-top:8px">
+<label class="f full">Título / descrição<input type="text" id="fTit" placeholder="Título do artigo, nome do evento, curso, banca..."></label>
+<label class="f span2">Tipo (Anexo I)<select id="fTipo"></select></label>
+<label class="f"><span id="fQtdL">Quantidade</span><input type="number" id="fQtd" min="0" step="1" value="1"></label>
+<label class="f">Ano<input type="number" id="fAno" min="2000" max="2100" step="1"></label>
+<label class="f">Situação<select id="fSt"><option value="prep">Em preparação</option><option value="sub">Submetido</option><option value="aceito">Aceito</option><option value="ok" selected>Publicado / concluído</option></select></label>
+<label class="f">Revista / evento / instituição<input type="text" id="fVeic"></label>
+<label class="f">Qualis (Biotecnologia)<select id="fQualis"><option value="">—</option><option>A1</option><option>A2</option><option>A3</option><option>A4</option><option>B1</option><option>B2</option><option>B3</option><option>B4</option><option>C</option></select></label>
+<label class="f">Com orientador ou docente permanente?<select id="fDoc"><option value="1">Sim</option><option value="0">Não (vale metade)</option></select></label>
+<label class="f">Validado pela coordenação?<select id="fVal"><option value="0">Ainda não</option><option value="1">Sim</option></select></label>
+<label class="f">DOI ou link<input type="text" id="fLink"></label>
+<label class="f span2">Autores<input type="text" id="fAut" placeholder="Opcional"></label>
+</div>
+<div class="row" style="margin-top:14px"><button class="btn pri" id="fAdd">Adicionar</button><button class="btn" id="fCancel">Cancelar</button><span class="warn" id="fErr"></span></div>
+</div>
+<div class="row noprint" style="margin-bottom:12px">
+<div class="tabs" id="pfl"><button data-v="all" class="on">Tudo</button><button data-v="1">Científica</button><button data-v="2">Técnica</button><button data-v="3">Ensino e orientação</button><button data-v="45">Bancas e outras</button></div>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>Item</th><th>Tipo</th><th>Situação</th><th>Créditos</th><th>Validado</th><th class="noprint"></th></tr></thead>
+<tbody id="ptb"></tbody></table></div>
+</section>
+
+<!-- ENTREGAS -->
+<section class="view" id="v-entregas">
+<div class="vh"><div><div class="kicker">Pesquisa</div><h1>Entregas ao orientador</h1><p>Tudo o que você entregou do projeto: versões, datas, retorno e correções pedidas.</p></div>
+<button class="btn pri noprint" id="eNew">+ Nova entrega</button></div>
+<div class="grid g4" id="eStats" style="margin-bottom:16px"></div>
+<div class="formcard" id="eForm">
+<div class="ch"><strong id="eFormTit">Nova entrega</strong></div>
+<div class="grid g4" style="margin-top:8px">
+<label class="f full">O que foi entregue<input type="text" id="eTit" placeholder="Ex.: Projeto de pesquisa, capítulo 1, relatório do experimento..."></label>
+<label class="f">Tipo<select id="eTipo"></select></label>
+<label class="f">Versão<input type="text" id="eVer" placeholder="v1, v2..."></label>
+<label class="f">Situação<select id="eSt"></select></label>
+<label class="f">Prazo combinado<input type="date" id="ePrazo"></label>
+<label class="f">Data da entrega<input type="date" id="eData"></label>
+<label class="f">Data do retorno<input type="date" id="eRet"></label>
+<label class="f span2">Link do arquivo<input type="text" id="eLink" placeholder="Drive, e-mail, Overleaf..."></label>
+<label class="f full">Retorno / correções pedidas<textarea id="eObs" placeholder="O que o orientador comentou, o que precisa ajustar..."></textarea></label>
+</div>
+<div class="row" style="margin-top:14px"><button class="btn pri" id="eAdd">Adicionar</button><button class="btn" id="eCancel">Cancelar</button><span class="warn" id="eErr"></span></div>
+</div>
+<div class="row noprint" style="margin-bottom:12px">
+<div class="tabs" id="efl"><button data-v="all" class="on">Todas</button><button data-v="pend">Pendentes</button><button data-v="entregue">Aguardando retorno</button><button data-v="correcoes">Com correções</button><button data-v="aprovado">Aprovadas</button></div>
+</div>
+<div class="tbl" id="eList"></div>
+</section>
+
+<!-- DOCUMENTOS -->
+<section class="view" id="v-documentos">
+<div class="vh"><div><div class="kicker">Pesquisa</div><h1>Documentos e procedimentos</h1><p>Só o que é exigido no seu nível, na ordem em que costuma acontecer. Itens que dependem da sua situação (aluna especial, bolsa, publicações) aparecem quando se aplicam.</p></div></div>
+<div class="grid g3" id="docs"></div>
+</section>
+
+<!-- REQUERIMENTO -->
+<section class="view" id="v-requerimento">
+<div class="vh"><div><div class="kicker">Pesquisa</div><h1>Requerimento geral</h1><p>Monta o Requerimento geral do programa já preenchido com os seus dados. Revise o texto, clique em "Imprimir / salvar PDF", assine e entregue com os comprovantes e a assinatura do orientador.</p></div>
+<button class="btn pri noprint" id="rPrint">Imprimir / salvar PDF</button></div>
+<div class="reqgrid">
+<div class="card">
+<div class="ch"><strong>O que você quer pedir</strong></div>
+<div class="row" style="gap:6px;margin:4px 0 10px">
+<button class="btn" data-rq="10">Atividades complementares</button>
+<button class="btn" data-rq="9">Proficiência</button>
+<button class="btn" data-rq="12">Aproveitamento de disciplinas</button>
+</div>
+<div class="note">Esses botões marcam a opção e preenchem os textos. Depois você pode editar tudo.</div>
+<div class="reqopts" id="rOpts"></div>
+<div id="rIncl"></div>
+<label class="f" style="margin-top:10px">Especificação (linhas abaixo das opções)<textarea id="rEsp" rows="4"></textarea></label>
+<label class="f" style="margin-top:10px">Motivo / justificativa<textarea id="rMot" rows="8"></textarea></label>
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+<label class="f">Cidade<input type="text" id="rCid"></label>
+<label class="f">Data<input type="date" id="rData"></label>
+</div>
+<div id="rWarn"></div>
+</div>
+<div class="paper" id="rPaper"></div>
+</div>
+</section>
+
+<!-- REGRAS -->
+<section class="view" id="v-regras">
+<div class="vh"><div><div class="kicker">Referência</div><h1>Regras do programa</h1><p>Resumo dos guias "Trajetória no PPGBIOTEC", da Resolução PPGBIOTEC nº 23/2024 e da instrução para emissão de diploma. Na dúvida, confirme com a coordenação.</p></div></div>
+<div class="card"><div class="ch"><strong>Créditos e prazos</strong></div>
+<div class="tbl" style="margin-top:8px"><table>
+<tr><th></th><th>Mestrado</th><th>Doutorado</th></tr>
+<tr><td class="nm">Total de créditos</td><td>24</td><td>32</td></tr>
+<tr><td class="nm">Disciplinas</td><td>20, sendo 10 em obrigatórias</td><td>28, sendo 14 em obrigatórias</td></tr>
+<tr><td class="nm">Créditos complementares</td><td>4 (60 h)</td><td>4 (60 h)</td></tr>
+<tr><td class="nm">Proficiência em inglês</td><td>Sim</td><td>Não consta no guia</td></tr>
+<tr><td class="nm">Qualificação</td><td>Até 18 meses; banca de 3; 30–40 min</td><td>Até 24 meses; artigo submetido; banca de 3; 40–50 min</td></tr>
+<tr><td class="nm">Defesa final</td><td>Até 24 meses; banca de 3 (1 externo à UTFPR); 40–50 min</td><td>Até 48 meses; banca de 5 (2 externos); 50–60 min</td></tr>
+<tr><td class="nm">Prazo máximo</td><td>30 meses</td><td>5 anos</td></tr>
+<tr><td class="nm">Estágio docência</td><td>Facultativo</td><td>Obrigatório para bolsistas (30 h em 2 semestres)</td></tr>
+<tr><td class="nm">Para o diploma</td><td>Dissertação no RIUT + artigo A4 ou superior submetido (ou patente/produção equivalente)</td><td>Tese no RIUT + artigo A4 ou superior aceito (ou patente/produção equivalente)</td></tr>
+</table></div>
+<p class="note">Os 4 créditos complementares precisam estar validados antes de agendar a defesa (art. 21, §1º). Atividades complementares contam a partir do ingresso no programa (art. 17). Aproveitamento de disciplinas: stricto sensu reconhecido pela CAPES ou cursadas no PPGBIOTEC antes do ingresso como regular, conceito B ou 70%, nos últimos 5 anos; obrigatórias não podem ser convalidadas de outros programas.</p></div>
+<div class="card" style="margin-top:14px"><div class="ch"><strong>Tabela de créditos complementares (Anexo I)</strong></div><div id="anexo"></div>
+<p class="note">Publicações sem orientador ou docente permanente valem metade. Artigos: anexar a primeira página (ou o aceite) e o SNIP vigente do Scopus. Capítulos e livros: primeira página com autores e capa. Resumos e trabalhos: documento inteiro. Comprovantes de outras instituições valem se assinados pelo responsável ou com validação eletrônica (art. 19).</p></div>
+<div class="row noprint" style="margin-top:22px"><button class="btn" id="rst">Apagar todos os dados</button></div>
+</section>
+</main>
+</div>
+
+<script>
+const CAT=[
+["BT42S","Seminários I",45,3,"ob","MD"],["BT42SII","Seminários II",30,2,"ob","D"],
+["BT42MPC","Metodologia da pesquisa científica",45,3,"ob","MD"],["BT42EX","Estatística experimental",45,3,"ob","D"],
+["BT41C","Tópicos especiais em biotecnologia",30,2,"ob","M"],["BT42P","Empreendedorismo e gestão da inovação em biotecnologia",45,3,"ob","MD"],
+["BT42B","Bioinsumos para o manejo fitossanitário de insetos e doenças",60,4,"op","MD"],["BT41G","Bioquímica de microrganismos",60,4,"op","MD"],
+["BT42TII","Tópicos especiais em biotecnologia II",30,2,"op","MD"],["BT42TIII","Tópicos especiais em biotecnologia III",45,3,"op","MD"],
+["BT42T4","Tópicos especiais em biotecnologia IV",60,4,"op","MD"],["BT42TVR","Tratamento e valorização de resíduos agropecuários e agroindustriais",45,3,"op","MD"],
+["BT41I","Biotecnologia aplicada a alimentos",60,4,"op","MD"],["BT41L","Catalisadores enzimáticos",60,4,"op","MD"],
+["BT42BI","Bioinformática",60,4,"op","MD"],["BT42BMO","Biologia molecular",60,4,"op","MD"],
+["BT42BA","Biomateriais aplicados a agropecuária e agroindústria",45,3,"op","MD"],["BT42CM","Cultura de tecidos vegetais e micropropagação",45,3,"op","MD"],
+["BT42MCB","Métodos cromatográficos para purificação de biomoléculas",30,2,"op","MD"],["BT42TBIO","Tecnologia de bioprocessos",60,4,"op","MD"],
+["BT42TB","Tecnologia de bioprodutos agroindustriais",60,4,"op","MD"],["BT41K","Compostos bioativos",60,4,"op","MD"],
+["BT41F","Genética e biologia molecular de micro-organismos",60,4,"op","MD"],["BT41R","Revisão sistemática",60,4,"op","MD"],
+["BT41S","Métodos em micologia",30,2,"op","MD"],["BT41Q","Métodos espectrofotométricos aplicados a biotecnologia",30,2,"op","MD"],
+["BT41H","Processos fermentativos",60,4,"op","MD"]];
+const REQ={M:{ob:10,disc:20,ac:4,tot:24,qual:18,def:24,max:30,doc:15},D:{ob:14,disc:28,ac:4,tot:32,qual:24,def:48,max:60,doc:30}};
+/* tipo: [id, grupo, rótulo, unidade, créditos, por (a cada N unidades), kind] kind: art, cap, liv, res, trab, tec */
+const TIPOS=[
+["a1",1,"1.1 Artigo — SNIP acima de 1,500","artigos",4,1,"art"],
+["a2",1,"1.1 Artigo — SNIP 1,001 a 1,500","artigos",3,1,"art"],
+["a3",1,"1.1 Artigo — SNIP 0,501 a 1,000","artigos",2,1,"art"],
+["a4",1,"1.1 Artigo — SNIP 0,001 a 0,500","artigos",1,1,"art"],
+["a5",1,"1.2 Artigo sem SNIP, com JCR ou Qualis","artigos",1,1,"art"],
+["a6",1,"Artigo — SNIP ainda não verificado","artigos",0,1,"art"],
+["c1",1,"1.3 Capítulo — editora internacional","capítulos",3,1,"cap"],
+["c2",1,"1.3 Capítulo — editora nacional","capítulos",2,1,"cap"],
+["c3",1,"1.3 Capítulo — editora universitária","capítulos",1,1,"cap"],
+["l1",1,"1.4 Livro — editora internacional","livros",4,1,"liv"],
+["l2",1,"1.4 Livro — editora nacional","livros",3,1,"liv"],
+["l3",1,"1.4 Livro — editora universitária","livros",2,1,"liv"],
+["r1",1,"1.5 Resumo — evento estadual/regional","resumos",1,6,"res"],
+["r2",1,"1.5 Resumo — evento nacional","resumos",1,3,"res"],
+["r3",1,"1.5 Resumo — evento internacional","resumos",1,1,"res"],
+["t1",1,"1.6 Trabalho completo — evento estadual/regional","trabalhos",1,4,"trab"],
+["t2",1,"1.6 Trabalho completo — evento nacional","trabalhos",1,2,"trab"],
+["t3",1,"1.6 Trabalho completo — evento internacional","trabalhos",1,1,"trab"],
+["p1",2,"2.1 Patente depositada","patentes",1,1,"tec"],
+["p2",2,"2.1 Patente outorgada/concedida","patentes",2,1,"tec"],
+["p3",2,"2.1 Patente depositada em parceria com empresa","patentes",3,1,"tec"],
+["p4",2,"2.1 Patente licenciada à empresa","patentes",3,1,"tec"],
+["p5",2,"2.1 Patente licenciada com produto no mercado","patentes",4,1,"tec"],
+["p6",2,"2.1 Produto registrado em órgão nacional","produtos",1,1,"tec"],
+["p7",2,"2.1 Produto registrado em órgão internacional","produtos",2,1,"tec"],
+["p8",2,"2.1 Produto registrado em parceria com setor produtivo","produtos",3,1,"tec"],
+["p9",2,"2.1 Produto registrado e comercializado","produtos",4,1,"tec"],
+["k1",2,"2.2 Know-how licenciado / cepa como produto biotecnológico","itens",4,1,"tec"],
+["k2",2,"2.3 Produto ou processo em sigilo com empresa (inclui ACT)","itens",4,1,"tec"],
+["k3",2,"2.4 Cultivar com registro no RNC/MAPA","cultivares",3,1,"tec"],
+["k4",2,"2.4 Cultivar lançada em evento, sem registro","cultivares",2,1,"tec"],
+["k5",2,"2.4 Cultivar relatada em artigo, não lançada","cultivares",1,1,"tec"],
+["k6",2,"2.5 Startup incubada / empresa com produto no mercado","empresas",4,1,"tec"],
+["k7",2,"2.6 Tecnologia social como produto de pesquisa","itens",1,1,"tec"],
+["k8",2,"2.6 Tecnologia social com agente social / no mercado","itens",4,1,"tec"],
+["e1",3,"3.1 Aulas em ensino fundamental, médio ou superior","horas",1,60],
+["e2",3,"3.2 Aulas em curso de extensão","horas",1,15],
+["e3",3,"3.3 Aulas em lato sensu / aperfeiçoamento","horas",1,15],
+["e4",3,"3.4 Material didático / REA","materiais",1,1],
+["e5",3,"3.5 Monitoria","horas",1,30],
+["e6",3,"3.6 Estágio docência","horas",1,15],
+["e7",3,"3.7 Orientação de TCC ou IC concluída","TCCs",2,1],
+["e8",3,"3.7 Coorientação de TCC ou IC concluída","TCCs",1,1],
+["w1",4,"4.1 Atividade profissional em Biotecnologia","meses",1,6],
+["o1",5,"5.1 Banca de TCC","bancas",1,2],
+["o2",5,"5.2 Banca/avaliador em evento (SICITE, SEI...)","avaliações",1,5],
+["o3",5,"5.3 Revisor de resumos/trabalhos de evento","revisões",1,5],
+["o4",5,"5.4 Revisor de artigo de periódico","revisões",1,2],
+["o5",5,"5.5 Popularização da Biotecnologia","horas",1,15],
+["o6",5,"5.6 Cursos, minicursos, seminários nacionais","horas",1,15],
+["o7",5,"5.7 Membro discente de colegiado/comissão","anos",1,1],
+["o8",5,"5.8 Apresentação oral em congresso internacional","apresentações",1,1],
+["o9",5,"5.8 Cursos e eventos internacionais","horas",1,10],
+["o10",5,"5.8 Comitês, diretorias, sociedades","atividades",1,1],
+["o11",5,"5.9 Organização de evento estadual/regional/nacional","eventos",1,1],
+["o12",5,"5.9 Organização de evento internacional","eventos",2,1],
+["o13",5,"5.10 Prêmios, títulos, menções honrosas","prêmios",1,1]];
+const GRUPOS={1:"Produção científica",2:"Produção técnica/tecnológica",3:"Ensino",4:"Atividade profissional",5:"Outras atividades"};
+
+const CAP={3:2,4:2,5:2};
+const TIPO=Object.fromEntries(TIPOS.map(t=>[t[0],t]));
+const ST_P={prep:"Em preparação",sub:"Submetido",aceito:"Aceito",ok:"Publicado / concluído"};
+const ST_PC={prep:"p-pl",sub:"p-blue",aceito:"p-pur",ok:"p-ok"};
+const E_TIPOS=["Projeto de pesquisa","Plano de trabalho / cronograma","Revisão bibliográfica","Metodologia / protocolo","Relatório de atividades","Resultados / dados","Capítulo da dissertação/tese","Texto da qualificação","Versão completa da dissertação/tese","Artigo (manuscrito)","Resumo para evento","Apresentação / slides","Outro"];
+const E_ST={elab:["Em elaboração","p-pl"],entregue:["Aguardando retorno","p-blue"],correcoes:["Com correções a fazer","p-org"],aprovado:["Aprovada","p-ok"]};
+const KEY="ppgbiotec-acompanhamento-v3";
+const SHARED=["nome","usuario","lattes","orcid","email","lattesSA"];
+const PERFIL0={orientador:"Prof. Dr. Laercio Ricardo Sartor",lattes:"http://lattes.cnpq.br/6535711950071493",campus:"Dois Vizinhos",nome:"Bruna Gabriele Wüst",ra:"2912694",usuario:"a2912694",ingresso:"2026-03",vinculo:"especial",matriz:"801"};
+const NOVO=()=>({perfil:{...PERFIL0},disc:{
+BT42EX:{st:"concluida",as:"op",mf:"",fr:"",sem:""},
+BT42P:{st:"cursando",mf:"",fr:"100",sem:""},
+BT42TIII:{st:"cursando",mf:"",fr:"100",sem:""},
+BT42BI:{st:"cursando",mf:"",fr:"100",sem:""}},prof:{},prod:[],docs:{},etapas:{},entregas:[]});
+const VAZIO=()=>({perfil:{},disc:{},prof:{},prod:[],docs:{},etapas:{},entregas:[]});
+function norm(o){o=Object.assign(VAZIO(),o||{});delete o.v;if(o.perfil)delete o.perfil.nivel;if(!Array.isArray(o.entregas))o.entregas=[];return o}
+function fromV2(o){return {v:3,nivel:"M",M:norm(o),D:VAZIO()}}
+let ROOT=null;
+try{ROOT=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!ROOT){let old=null;try{old=JSON.parse(localStorage.getItem("ppgbiotec-acompanhamento-v2"))}catch(e){}
+if(old&&old.perfil)ROOT=fromV2(old);else{ROOT=fromV2(NOVO());try{const g=JSON.parse(localStorage.getItem("ppgbiotec-grade-v1"));if(g&&g.d)ROOT.M.disc=g.d}catch(e){}}}
+const ANAIS="VIII Congresso de Ciência e Tecnologia e V Mostra Científica da Pós-Graduação da UTFPR-DV (anais, ISBN 978-65-272-2958-2)";
+const SEEDS=[
+{id:"seed-1747705",tit:"Nanotechnology applied to soil fertility and nutrient cycling: a bibliographic review",tipo:"r1",qtd:1,ano:"2026",dt:"2026-10-07",st:"ok",veic:ANAIS,qualis:"",link:"https://www.even3.com.br/anais/viii-congresso-ciencia-tecnologia-v-mostra-cientifica-pos-graduacao-da-utfpr-dv/1747705/",doc:"1",val:false,aut:"Bruna Gabriele Wüst; Laercio Ricardo Sartor"},
+{id:"seed-1747745",tit:"Machine learning models for soil phosphorus prediction: a bibliographic review",tipo:"r1",qtd:1,ano:"2026",dt:"2026-10-07",st:"ok",veic:ANAIS,qualis:"",link:"https://www.even3.com.br/anais/viii-congresso-ciencia-tecnologia-v-mostra-cientifica-pos-graduacao-da-utfpr-dv/1747745/",doc:"1",val:false,aut:"Bruna Gabriele Wüst; Laercio Ricardo Sartor"},
+...[["Abertura da I Escola de Inverno da UTFPR-DV"],["Uso de ferramentas para referências bibliográficas: foco em Mendeley e Zotero"],["Inteligência Artificial/Aprendizado de Máquina aplicado nos dados da sua pesquisa"],["Propriedade intelectual na prática: da bancada à patente e à startup"],["Currículo acadêmico vs currículo de mercado"],["Como publicar seu artigo científico: escolha da revista, bases de dados e acordos transformativos CAPES"],["Da planta à inovação: desenvolvimento e uso de fitoterápicos para o agronegócio"],["Inteligência colaborativa: uso ético e ferramentas de IA para pesquisa"],["Internet das Coisas e atualizações over-the-air para sistemas embarcados"],["Bem-estar animal na prática: do campo ao abate na avicultura de corte"]].map(([t],i)=>({id:"seed-ei-"+i,tit:t,tipo:"o6",qtd:0,ano:"2026",dt:"2026-08-10",st:"ok",veic:"I Escola de Inverno da Pós-graduação da UTFPR-DV",qualis:"",link:"",doc:"1",val:false,aut:""})),
+...[["(Cruzeiro do Sul Virtual) Iniciação científica: por que pesquisar pode transformar sua formação profissional?"],["Iniciação científica: uma experiência transformadora na formação acadêmica e na trajetória de vida dos estudantes"],["Mesa-redonda: Da orientação à liderança: uma conversa sobre iniciação científica"]].map(([t],i)=>({id:"seed-csed-"+i,tit:t,tipo:"o6",qtd:0,ano:"2026",dt:"2026-10-22",st:"ok",veic:"I Encontro Nacional de Iniciação Científica da CSED",qualis:"",link:"",doc:"1",val:false,aut:""}))];
+function fixRoot(){ROOT.M=norm(ROOT.M);ROOT.D=norm(ROOT.D);if(ROOT.nivel!=="D")ROOT.nivel="M";
+if(!Array.isArray(ROOT.seeded))ROOT.seeded=[];
+SEEDS.forEach(x=>{if(ROOT.seeded.includes(x.id))return;if(!ROOT.M.prod.some(p=>p.id==x.id||(p.tit||"").toLowerCase()==x.tit.toLowerCase()))ROOT.M.prod.push({...x});ROOT.seeded.push(x.id)});
+Object.entries(PERFIL0).forEach(([k,v])=>{if(!ROOT.M.perfil[k])ROOT.M.perfil[k]=v});
+SHARED.forEach(k=>{if(!ROOT.D.perfil[k]&&ROOT.M.perfil[k])ROOT.D.perfil[k]=ROOT.M.perfil[k]})}
+fixRoot();
+let S=ROOT[ROOT.nivel];
+let fl="mine",pfl="all",efl="all",editId=null,eEditId=null,view="painel";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>parseFloat(String(v??"").replace(",","."));
+const fmt=n=>(Math.round(n*10)/10).toLocaleString("pt-BR");
+const fmtDia=s=>{if(!s)return"";const [y,m,d]=s.split("-");return `${d}/${m}/${y}`};
+const hoje=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const dias=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+function save(){const o=ROOT[ROOT.nivel=="M"?"D":"M"];SHARED.forEach(k=>{if(S.perfil[k]!==undefined)o.perfil[k]=S.perfil[k]});try{localStorage.setItem(KEY,JSON.stringify(ROOT))}catch(e){}}
+const lv=()=>ROOT.nivel;
+function getK(k){return k.split(".").reduce((o,p)=>o?o[p]:undefined,S)}
+function setK(k,v){const p=k.split(".");let o=S;p.slice(0,-1).forEach(x=>{o[x]=o[x]||{};o=o[x]});o[p[p.length-1]]=v}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ---------- cálculos ---------- */
+function asWhat(d){const r=S.disc[d[0]];if(r&&r.as)return r.as;if(d[4]=="ob"&&!d[5].includes(lv()))return "op";return d[4]}
+function discOk(r){if(!r||r.st!=="concluida")return false;if(r.fr!==""&&r.fr!=null&&Number(r.fr)<75)return false;if(r.mf==="D")return false;return true}
+function discCalc(){const t={ob:0,op:0,cur:0,pl:0,n:0};CAT.forEach(d=>{const r=S.disc[d[0]];if(!r||!r.st)return;t.n++;
+if(discOk(r))t[asWhat(d)]+=d[3];else if(r.st=="cursando")t.cur+=d[3];else if(r.st=="planejada")t.pl+=d[3]});return t}
+function mediaMF(){let sw=0,sn=0;CAT.forEach(d=>{const r=S.disc[d[0]];if(!r||!r.nota)return;const n=num(r.nota);if(isNaN(n)||n<0||n>10)return;sw+=d[3];sn+=n*d[3]});return sw?sn/sw:null}
+function prodCalc(onlyVal){
+const acc={};S.prod.forEach(p=>{const t=TIPO[p.tipo];if(!t)return;
+const el=t[1]==1?(p.st=="aceito"||p.st=="ok"):p.st=="ok";if(!el)return;if(onlyVal&&!p.val)return;
+const f=(t[1]==1&&p.doc==="0")?0.5:1;acc[p.tipo]=(acc[p.tipo]||0)+Number(p.qtd||0)*f});
+const byG={1:0,2:0,3:0,4:0,5:0};
+Object.entries(acc).forEach(([k,u])=>{const t=TIPO[k];const c=t[5]>1?Math.floor(u/t[5]+1e-9)*t[4]:u*t[4];byG[t[1]]+=c});
+let tot=0;Object.keys(byG).forEach(g=>{tot+=CAP[g]?Math.min(CAP[g],byG[g]):byG[g]});
+return {byG,tot}}
+function itemCred(p){const t=TIPO[p.tipo];if(!t)return "";const f=(t[1]==1&&p.doc==="0")?0.5:1;const u=Number(p.qtd||0)*f;
+const el=t[1]==1?(p.st=="aceito"||p.st=="ok"):p.st=="ok";const sfx=el?"":`<div class="cd">${t[1]==1?"conta quando aceito":"conta quando concluído"}</div>`;
+if(t[5]>1){const tot=S.prod.filter(q=>q.tipo==p.tipo&&(t[1]==1?(q.st=="aceito"||q.st=="ok"):q.st=="ok")).reduce((a,q)=>a+Number(q.qtd||0)*((t[1]==1&&q.doc==="0")?0.5:1),0);
+const c=Math.floor(tot/t[5]+1e-9)*t[4],rest=t[5]-(tot%t[5]);
+return `${fmt(u)} ${t[3]}<div class="cd">1 crédito a cada ${t[5]} · somando este tipo: ${fmt(tot)} → ${fmt(c)} créd.${el&&rest<t[5]?` (faltam ${fmt(rest)} para o próximo)`:""}</div>${sfx}`}return `<b>${fmt(u*t[4])}</b>${sfx}`}
+function diplomaArtigo(){const need=lv()=="M"?["sub","aceito","ok"]:["aceito","ok"];
+return S.prod.find(p=>{const t=TIPO[p.tipo];if(!t)return false;
+if(/^p[1-5]$/.test(p.tipo))return true;
+return t[6]=="art"&&["A1","A2","A3","A4"].includes(p.qualis)&&need.includes(p.st)})}
+function addM(ym,m){if(!ym)return null;const [y,mm]=ym.split("-").map(Number);return new Date(y,mm-1+m,1)}
+const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const fmtD=d=>d?`${MES[d.getMonth()]}/${d.getFullYear()}`:"—";
+function mesesAte(d){const n=new Date();return (d.getFullYear()-n.getFullYear())*12+(d.getMonth()-n.getMonth())}
+function mesesNo(){if(!S.perfil.ingresso)return null;const [y,m]=S.perfil.ingresso.split("-").map(Number);const n=new Date();return (n.getFullYear()-y)*12+(n.getMonth()+1-m)}
+function docsFor(){
+const M=lv()=="M",esp=S.perfil.vinculo=="especial";
+const temPub=S.prod.some(p=>TIPO[p.tipo]&&TIPO[p.tipo][1]==1);
+const temLiv=S.prod.some(p=>["cap","liv"].includes(TIPO[p.tipo]?.[6]));
+const estagio=!M&&!!S.perfil.bolsa;
+const sec=[
+["Início do curso",[
+["lattes","Informar Lattes e ORCID no Sistema Acadêmico","Exigido no guia do "+(M?"mestrado":"doutorado")],
+esp&&["aprov","Pedir aproveitamento das disciplinas cursadas como aluna especial","Quando virar regular: Requerimento geral + comprovante de conclusão + dados da disciplina (art. 8º)"]]],
+["Disciplinas",[
+["disc","Concluir "+(M?"20 créditos, sendo 10 em obrigatórias":"28 créditos, sendo 14 em obrigatórias"),"Frequência mínima de 75% e conceito pelo menos C"]]],
+M&&["Proficiência em inglês",[
+["prova","Ser aprovada em prova de inglês de instituição reconhecida",""],
+["profreq","Requerimento geral marcando validação de proficiência","Anexar o comprovante de aprovação"]]],
+estagio&&["Estágio docência",[
+["estagio","Solicitação de estágio + termo de acordo","2 semestres, 30 h no total, no máximo 4 h-aula por semana"]]],
+["Créditos complementares (4)",[
+["certs","Juntar certificados e declarações das atividades","Assinados ou com validação eletrônica"],
+temPub&&["pag1","Primeira página ou aceite de cada artigo","Para artigos usados como crédito"],
+temPub&&["snip","Comprovante do SNIP vigente de cada artigo","Tirado do Scopus (scopus.com/sources)"],
+temLiv&&["capa","Capa e primeira página com autores (capítulos/livros)",""],
+["acreq","Requerimento geral marcando validação de atividades complementares","Com anuência do orientador, atividades na ordem do Anexo I"]]],
+["Qualificação (até "+(M?"18":"24")+" meses)",[
+!M&&["qart","Submeter artigo antes da qualificação","Exigido no guia do doutorado"],
+["qsol","Solicitar a banca no Portal do Aluno","Banca de 3 membros; apresentação de "+(M?"30 a 40":"40 a 50")+" min"],
+["qcoord","Orientador marca e coordenação aprova a banca",""]]],
+["Defesa final (até "+(M?"24":"48")+" meses)",[
+["dac","Ter os 4 créditos complementares validados","Sem isso não dá para agendar a defesa"],
+["dsol","Solicitar a banca no Portal do Aluno",M?"Banca de 3, sendo 1 externo à UTFPR; 40 a 50 min":"Banca de 5, sendo 2 externos à UTFPR; 50 a 60 min"],
+["dext","Enviar o Anexo III ao(s) membro(s) externo(s)","Cadastro para o relatório da CAPES; depois eles assinam o termo no sistema"],
+["dcoord","Coordenação aprova e divulga a defesa",""]]],
+["Diploma",[
+["riut","Versão final aprovada pela biblioteca e publicada no RIUT",""],
+["sei",M?"Comprovante de submissão de artigo A4 ou superior":"Comprovante de aceite de artigo A4 ou superior","Ou patente / produção tecnológica equivalente; o orientador anexa no SEI"],
+["oficio","Orientador assina o ofício do art. 80",""],
+["aviso","Avisar secretaria/coordenação para emitir o diploma",""]]]];
+return sec.filter(Boolean).map(([n,its])=>[n,its.filter(Boolean)])}
+
+/* ---------- render ---------- */
+const C_DONE="var(--ink)",C_CUR="var(--y)",C_PL="#d9d6ce";
+function bar(parts,req){let used=0;return `<div class="bar">${parts.map(([v,c])=>{const w=Math.max(0,Math.min(100-used,v/req*100));used+=w;return `<span style="width:${w}%;background:${c}"></span>`}).join("")}</div>`}
+const LEG=`<div class="legend"><span><i style="background:${C_DONE}"></i>concluído</span><span><i style="background:${C_CUR}"></i>em andamento</span><span><i style="background:${C_PL}"></i>planejado</span></div>`;
+function render(){
+const R=REQ[lv()],dc=discCalc(),pc=prodCalc(false),pv=prodCalc(true);
+const acVal=Math.min(4,pv.tot),acPos=Math.min(4,pc.tot),discTot=dc.ob+dc.op,totC=Math.min(discTot,R.disc)+acVal;
+const nome=(S.perfil.nome||"").trim(),first=nome.split(" ")[0];
+const nivelTxt=lv()=="M"?"Mestrado":"Doutorado";
+$("sNome").textContent=nome||"Seu nome";
+$("sSub").textContent=[S.perfil.ra&&"RA "+S.perfil.ra,S.perfil.vinculo=="especial"?"Aluna especial":S.perfil.vinculo=="regular"?"Aluna regular":""].filter(Boolean).join(" · ");
+document.querySelectorAll("#lv button").forEach(b=>b.classList.toggle("on",b.dataset.v==lv()));
+$("pKick").textContent=`${nivelTxt} em Biotecnologia`;
+$("hello").textContent=first?`Olá, ${first}!`:"Olá!";
+const mNo=mesesNo();
+$("pSub").textContent=[S.perfil.projeto&&`Projeto: ${S.perfil.projeto}`,S.perfil.orientador&&`Orientação: ${S.perfil.orientador}`,mNo!=null&&mNo>=0&&`${mNo} meses de curso`].filter(Boolean).join(" · ")||"Complete seus dados em Meus dados.";
+const mf=mediaMF();
+const nArt=S.prod.filter(p=>TIPO[p.tipo]?.[6]=="art"&&(p.st=="ok"||p.st=="aceito")).length;
+const nSub=S.prod.filter(p=>TIPO[p.tipo]?.[6]=="art"&&p.st=="sub").length;
+$("stats").innerHTML=`
+<div class="card stat hl"><div class="l">Total de créditos</div><div class="v">${fmt(totC)} <small>/ ${R.tot}</small></div>${bar([[totC,C_DONE],[dc.cur,C_CUR]],R.tot)}<div class="s">${R.disc} em disciplinas + 4 complementares · faltam ${fmt(Math.max(0,R.tot-totC))}</div></div>
+<div class="card stat"><div class="l">Disciplinas</div><div class="v">${discTot} <small>/ ${R.disc}</small></div>${bar([[discTot,C_DONE],[dc.cur,C_CUR],[dc.pl,C_PL]],R.disc)}<div class="s">${planoTxt(dc)}${mf!=null?` · Média ${mf.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}`:""}</div></div>
+<div class="card stat"><div class="l">Créditos complementares</div><div class="v">${fmt(acVal)} <small>/ 4 validados</small></div>${bar([[acVal,C_DONE],[Math.max(0,acPos-acVal),C_CUR]],4)}<div class="s">${fmt(pc.tot)} possíveis com o que você registrou</div></div>
+<div class="card stat"><div class="l">Publicações</div><div class="v">${nArt} <small>artigo${nArt==1?"":"s"}</small></div><div class="s">${nSub} submetido${nSub==1?"":"s"} · ${S.prod.length} ite${S.prod.length==1?"m":"ns"} registrado${S.prod.length==1?"":"s"}</div></div>`;
+const al=[];
+if(S.perfil.vinculo=="especial")al.push("Você está como aluna especial. As disciplinas cursadas agora podem ser aproveitadas quando você virar regular (art. 4º). Nesse momento, atualize o vínculo e o mês de ingresso em Meus dados, porque os prazos contam a partir dele.");
+if(!S.perfil.ingresso)al.push("Preencha o mês de ingresso em Meus dados para ver seus prazos.");
+if(S.perfil.lattesSA!=="sim")al.push("Lattes e ORCID ainda não marcados como informados no Sistema Acadêmico.");
+if(acVal<4&&S.etapas.def)al.push("A defesa só pode ser agendada com os 4 créditos complementares validados.");
+const atras=S.entregas.filter(e=>e.st=="elab"&&e.prazo&&e.prazo<hoje());
+if(atras.length)al.push(`${atras.length} entrega${atras.length>1?"s":""} ao orientador com prazo vencido.`);
+$("alerts").innerHTML=al.map(a=>`<div class="alert"><b>!</b><div>${esc(a)}</div></div>`).join("");
+/* prazos */
+const ing=S.perfil.ingresso;
+$("prazos").innerHTML=[["Qualificação",R.qual,"etapas.qual"],["Defesa final",R.def,"etapas.def"],["Prazo máximo",R.max,null]].map(([n,m,k])=>{const d=addM(ing,m);let pill="";
+const st=k?getK(k):"";if(st=="feita")pill=`<span class="pill p-ok">Concluída</span>`;else if(st=="agendada")pill=`<span class="pill p-blue">Agendada</span>`;
+else if(d){const r=mesesAte(d);pill=r<0?`<span class="pill p-bad">Vencido há ${-r} m</span>`:r<=3?`<span class="pill p-org">Faltam ${r} meses</span>`:`<span class="pill p-y">Faltam ${r} meses</span>`}
+return `<div class="card prazo"><div class="ch"><span class="note">${n} · até ${m} meses</span>${pill}</div><div class="big">${fmtD(d)}</div>
+${k?`<div class="grid" style="grid-template-columns:1fr 1fr;gap:8px"><label class="f">Situação<select data-k="${k}"><option value="">Não agendada</option><option value="agendada">Agendada</option><option value="feita">Concluída</option></select></label><label class="f">Data<input type="date" data-k="${k}Data"></label></div>`:`<div class="note">Depois disso a matrícula é encerrada.</div>`}</div>`}).join("");
+/* trajetória */
+const art=diplomaArtigo();
+const docH=S.prod.filter(p=>p.tipo=="e6"&&p.st=="ok").reduce((a,p)=>a+Number(p.qtd||0),0);
+const steps=[
+["Disciplinas",discTot>=R.disc&&dc.ob>=R.ob,`${discTot}/${R.disc} créditos · ${dc.ob}/${R.ob} obrigatórias`],
+["Proficiência em inglês",S.prof.st=="validada",{"":"Ainda não feita",agendada:"Prova agendada",aprovado:"Aprovada, falta validar",validada:"Validada",reprovado:"Refazer"}[S.prof.st||""]],
+["Créditos complementares",acVal>=4&&S.perfil.lattesSA=="sim",`${fmt(acVal)}/4 validados · Lattes/ORCID ${S.perfil.lattesSA=="sim"?"ok":"pendente"}`],
+["Qualificação",S.etapas.qual=="feita",S.etapas.qual=="feita"?"Aprovada":S.etapas.qual=="agendada"?"Agendada":`Até ${R.qual} meses`],
+["Defesa final",S.etapas.def=="feita",S.etapas.def=="feita"?"Aprovada":S.etapas.def=="agendada"?"Agendada":`Até ${R.def} meses`],
+["Biblioteca e artigo",!!S.docs.riut&&!!art,`RIUT ${S.docs.riut?"ok":"pendente"} · artigo A4+ ${art?(lv()=="M"?"submetido":"aceito"):"pendente"}`]];
+if(lv()=="D"){steps.splice(1,1);if(S.perfil.bolsa)steps.splice(1,0,["Estágio docência",docH>=30,`${docH}/30 h (bolsistas)`]);steps.find(x=>x[0]=="Qualificação")[2]+=" · com artigo submetido"}
+$("steps").innerHTML=steps.map((s,i)=>`<div class="step${s[1]?" done":""}"><div class="n">${s[1]?"✓":i+1}</div><div class="t">${s[0]}</div><div class="d">${esc(s[2])}</div></div>`).join("");
+/* resumo entregas */
+const E=S.entregas,cnt=k=>E.filter(e=>e.st==k).length;
+const prox=E.filter(e=>e.st=="elab"||e.st=="correcoes").sort((a,b)=>(a.prazo||"9")<(b.prazo||"9")?-1:1).slice(0,3);
+$("pEnt").innerHTML=E.length?`<div class="row" style="gap:6px;margin:4px 0 10px"><span class="pill p-blue">${cnt("entregue")} aguardando retorno</span><span class="pill p-org">${cnt("correcoes")} com correções</span><span class="pill p-ok">${cnt("aprovado")} aprovadas</span></div>
+${prox.length?prox.map(e=>`<div class="chk" style="cursor:default"><div style="flex:1"><div class="t">${esc(e.tit)}</div><div class="w">${E_ST[e.st][0]}${e.prazo?` · prazo ${fmtDia(e.prazo)}`:""}</div></div>${e.prazo&&e.prazo<hoje()&&e.st=="elab"?'<span class="pill p-bad">Atrasada</span>':""}</div>`).join(""):`<div class="note">Nada pendente do seu lado.</div>`}`
+:`<div class="note" style="padding:8px 0">Registre aqui o que você já entregou do projeto.</div><a class="btn pri" href="#entregas" data-open="e">+ Nova entrega</a>`;
+const nx=[];docsFor().forEach(([s,its])=>its.forEach(it=>{if(!S.docs[it[0]])nx.push([s,it])}));
+$("pNext").innerHTML=nx.slice(0,4).map(([s,it])=>`<label class="chk"><input type="checkbox" data-doc="${it[0]}"><div><div class="t">${esc(it[1])}</div><div class="w">${esc(s)}</div></div></label>`).join("")||`<div class="note">Tudo concluído!</div>`;
+/* menu counters */
+$("cDisc").textContent=dc.n||"";$("cProd").textContent=S.prod.length||"";$("cEnt").textContent=E.length||"";
+const allD=docsFor().flatMap(x=>x[1]);$("cDocs").textContent=`${allD.filter(i=>S.docs[i[0]]).length}/${allD.length}`;
+$("mProf").style.display=lv()=="M"?"":"none";
+renderDisc(dc,mf);renderProd(pc);renderEnt();renderDocs();renderReq();fillInputs();
+}
+const STL={"":"—",planejada:"Planejada",cursando:"Cursando",concluida:"Concluída",reprovada:"Reprovada"};
+function plano(dc){const R=REQ[lv()];
+const marc=d=>{const r=S.disc[d[0]];return r&&r.st&&r.st!=="reprovada"};
+let pOb=0,pOp=0;CAT.forEach(d=>{if(marc(d)){if(asWhat(d)=="ob")pOb+=d[3];else pOp+=d[3]}});
+const obFalta=Math.max(0,R.ob-pOb);
+const cand=CAT.filter(d=>!marc(d)&&d[4]=="ob"&&d[5].includes(lv())).sort((a,b)=>b[3]-a[3]);
+const esc_=[];let soma=0;for(const d of cand){if(soma>=obFalta)break;esc_.push(d);soma+=d[3]}
+const livre=Math.max(0,R.disc-pOb-pOp-soma);
+return {pOb,pOp,obFalta,esc:esc_,soma,livre,falta:Math.max(0,R.disc-pOb-pOp),obImpossivel:soma<obFalta}}
+function planoTxt(dc){const R=REQ[lv()],p=plano(dc);const t=dc.ob+dc.op;
+if(t>=R.disc&&dc.ob>=R.ob)return "Créditos de disciplina completos";
+if(p.falta==0&&p.obFalta==0)return `Faltam ${R.disc-t} créditos, já cobertos pelas disciplinas em andamento`;
+return `Faltam ${p.falta} créditos para fechar ${R.disc}${p.obFalta?`, ${p.obFalta} em obrigatórias`:""}`}
+function renderDisc(dc,mf){
+const R=REQ[lv()];
+$("dStats").innerHTML=`
+<div class="card stat hl"><div class="l">Créditos em disciplinas</div><div class="v">${dc.ob+dc.op} <small>/ ${R.disc}</small></div>${bar([[dc.ob+dc.op,C_DONE],[dc.cur,C_CUR],[dc.pl,C_PL]],R.disc)}<div class="s">Mínimo exigido; não precisa fazer todas</div></div>
+<div class="card stat"><div class="l">Obrigatórias</div><div class="v">${dc.ob} <small>/ ${R.ob} no mínimo</small></div>${bar([[dc.ob,C_DONE]],R.ob)}<div class="s">Optativas: ${dc.op} créditos (completam o resto)</div></div>
+<div class="card stat"><div class="l">Em andamento</div><div class="v">${dc.cur} <small>créditos</small></div><div class="s">${dc.pl?dc.pl+" créditos planejados":"Nenhuma planejada"}</div></div>`;
+$("dLead").textContent=`Você precisa de ${R.disc} créditos em disciplinas (${R.ob} em obrigatórias), não de todas elas. Contam as concluídas com frequência mínima de 75% e conceito pelo menos C.`;
+const pl=plano(dc),tDisc=dc.ob+dc.op;
+$("dPlan").innerHTML=(tDisc>=R.disc&&dc.ob>=R.ob)?`<div class="ch"><strong>Disciplinas completas</strong><span class="pill p-ok">${tDisc}/${R.disc}</span></div><div class="note">Você já tem os créditos de disciplina. Agora faltam só os 4 créditos complementares (publicações, bancas, orientações, eventos...).</div>`
+:`<div class="ch"><strong>O que falta para fechar ${R.disc} créditos</strong><span class="pill p-y">faltam ${pl.falta} créditos</span></div>
+<div class="note" style="margin-bottom:8px">Você precisa de ${R.disc} créditos em disciplinas (${R.ob} deles em obrigatórias) e mais 4 créditos complementares, total de ${R.tot}. Não precisa fazer todas as disciplinas. A conta abaixo já considera as disciplinas que você marcou como cursando ou planejada.</div>
+${pl.obFalta?`<div class="chk" style="cursor:default"><div style="flex:1"><div class="t"><b>Obrigatórias:</b> faltam ${pl.obFalta} créditos</div><div class="w">${pl.esc.length?"Sugestão: "+pl.esc.map(d=>`${esc(d[1])} (${d[3]})`).join(" + ")+` = ${pl.soma} créditos`:"Não há obrigatórias suficientes no catálogo do seu nível. Confirme com a coordenação."}</div></div></div>`:`<div class="chk" style="cursor:default"><div style="flex:1"><div class="t"><b>Obrigatórias:</b> mínimo de ${R.ob} coberto</div><div class="w">${pl.pOb} créditos entre concluídas e em andamento</div></div></div>`}
+<div class="chk" style="cursor:default"><div style="flex:1"><div class="t"><b>Qualquer disciplina:</b> ${pl.livre?`mais ${pl.livre} créditos`:"nada além disso"}</div><div class="w">${pl.livre?`Ex.: ${pl.livre<=2?"uma disciplina de 2 créditos":pl.livre<=3?"uma de 3 créditos":pl.livre<=4?"uma de 4 créditos":"algumas optativas somando "+pl.livre}. Créditos de disciplina acima de ${R.disc} não substituem os 4 complementares.`:"Com isso as disciplinas fecham."}</div></div></div>`;
+$("dStats").innerHTML+=`
+<div class="card stat"><div class="l">Média das MF</div><div class="v">${mf!=null?mf.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}):"—"}</div><div class="s">Ponderada pelos créditos</div></div>`;
+const q=$("q").value.trim().toLowerCase();
+const ord={concluida:0,cursando:1,planejada:2,reprovada:3,"":4};
+let rows=CAT.filter(d=>{const r=S.disc[d[0]];if(q&&!(d[1]+" "+d[0]).toLowerCase().includes(q))return false;
+if(fl=="mine")return r&&r.st;if(fl=="ob"||fl=="op")return asWhat(d)==fl;return true});
+if(fl=="mine")rows.sort((a,b)=>ord[(S.disc[a[0]]||{}).st||""]-ord[(S.disc[b[0]]||{}).st||""]);
+$("tb").innerHTML=rows.map(d=>{const r=S.disc[d[0]]||{};const a=asWhat(d);const off=d[4]=="ob"&&!d[5].includes(lv());
+const lowF=r.fr!==""&&r.fr!=null&&Number(r.fr)<75;const nb=r.nota&&(isNaN(num(r.nota))||num(r.nota)<0||num(r.nota)>10);
+return `<tr class="${discOk(r)?"done":""}" data-c="${d[0]}">
+<td><div class="nm">${esc(d[1])}</div><div class="cd">${d[0]}${off?` · obrigatória do ${d[5]=="D"?"doutorado":"mestrado"}`:""}</div></td>
+<td><select data-f="as" class="tag ${a=="ob"?"tob":"top"}"><option value="ob" ${a=="ob"?"selected":""}>Obrigatória</option><option value="op" ${a=="op"?"selected":""}>Optativa</option></select></td>
+<td style="white-space:nowrap">${d[2]} h</td><td>${d[3]}</td>
+<td><select data-f="st" class="st-${r.st||"x"}" style="width:auto">${Object.keys(STL).map(k=>`<option value="${k}" ${(r.st||"")==k?"selected":""}>${STL[k]}</option>`).join("")}</select></td>
+<td><input type="text" data-f="sem" value="${esc(r.sem||"")}" placeholder="2026/1" style="width:76px"></td>
+<td><input type="text" data-f="nota" value="${esc(r.nota||"")}" placeholder="0–10" inputmode="decimal" style="width:64px">${nb?`<div class="warn">0 a 10</div>`:""}</td>
+<td><select data-f="mf" style="width:auto">${["","A","B","C","D"].map(k=>`<option value="${k}" ${(r.mf||"")==k?"selected":""}>${k||"—"}</option>`).join("")}</select>${r.mf=="D"?`<div class="warn">reprova</div>`:""}</td>
+<td><input type="text" data-f="fr" value="${esc(r.fr||"")}" placeholder="—" inputmode="numeric" style="width:62px">${lowF?`<div class="warn">abaixo de 75%</div>`:""}</td></tr>`}).join("")
+||`<tr><td colspan="9" class="empty">Nenhuma disciplina marcada ainda. Clique em "Todas" para escolher.</td></tr>`;
+}
+function renderProd(pc){
+const k=t=>S.prod.filter(p=>TIPO[p.tipo]?.[6]==t);
+const ok=a=>a.filter(p=>p.st=="ok"||p.st=="aceito").length;
+const arts=k("art"),ev=[...k("res"),...k("trab")],cl=[...k("cap"),...k("liv")];
+const ens=S.prod.filter(p=>TIPO[p.tipo]?.[1]==3),out=S.prod.filter(p=>[4,5].includes(TIPO[p.tipo]?.[1]));
+$("prodStats").innerHTML=`
+<div class="card stat"><div class="l">Artigos</div><div class="v">${ok(arts)}</div><div class="s">${arts.filter(p=>p.st=="sub").length} submetidos · ${arts.filter(p=>p.st=="prep").length} em preparação${cl.length?` · ${ok(cl)} capítulos/livros`:""}</div></div>
+<div class="card stat"><div class="l">Resumos e trabalhos em eventos</div><div class="v">${ev.filter(p=>p.st=="ok").reduce((a,p)=>a+Number(p.qtd||0),0)}</div><div class="s">Contando a quantidade de cada registro</div></div>
+<div class="card stat hl"><div class="l">Créditos pela tabela</div><div class="v">${fmt(pc.tot)}</div><div class="s">Científica ${fmt(pc.byG[1])} · Técnica ${fmt(pc.byG[2])} · Ensino ${fmt(Math.min(2,pc.byG[3]))} · Bancas/outras ${fmt(Math.min(2,pc.byG[4])+Math.min(2,pc.byG[5]))}</div></div>
+<div class="card stat"><div class="l">Requisito do diploma</div><div class="v" style="font-size:18px;margin-top:10px">${diplomaArtigo()?'<span class="pill p-ok">Cumprido</span>':'<span class="pill p-pl">Pendente</span>'}</div><div class="s">${lv()=="M"?"Artigo A4+ submetido":"Artigo A4+ aceito"}, ou patente / produção equivalente</div></div>`;
+const list=S.prod.filter(p=>{const g=TIPO[p.tipo]?.[1];return pfl=="all"||(pfl=="45"?(g==4||g==5):String(g)==pfl)}).slice().sort((a,b)=>(Number(b.ano)||0)-(Number(a.ano)||0));
+$("ptb").innerHTML=list.map(p=>{const t=TIPO[p.tipo]||["?",0,"?"];
+const sub=[p.veic,p.ano,p.qualis?("Qualis "+p.qualis):"",t[1]==1&&p.doc==="0"?"sem docente (metade)":""].filter(Boolean).map(esc).join(" · ");
+const link=p.link?(/^https?:\/\//i.test(p.link)?`<a href="${esc(p.link)}" target="_blank" rel="noopener">abrir link</a>`:esc(p.link)):"";
+return `<tr data-id="${p.id}"><td><div class="nm">${esc(p.tit)}</div><div class="cd">${sub}${link?` · ${link}`:""}</div></td>
+<td style="font-size:13px">${esc(t[2])}${t[1]>=3||t[5]>1?(Number(p.qtd)>0?`<div class="cd">${esc(p.qtd)} ${t[3]}</div>`:`<div class="warn">Falta a carga horária: clique em Editar</div>`):""}</td>
+<td><span class="pill ${ST_PC[p.st]}">${ST_P[p.st]}</span></td><td style="font-size:13px">${itemCred(p)}</td>
+<td><input type="checkbox" data-pv ${p.val?"checked":""} style="width:18px;height:18px;accent-color:var(--ink)"></td>
+<td class="noprint" style="white-space:nowrap"><button class="x" data-ed>Editar</button><button class="x del" data-del>Excluir</button></td></tr>`}).join("")
+||`<tr><td colspan="6" class="empty">Nada registrado ainda. Clique em "+ Novo item" para adicionar publicações, bancas, orientações e outras atividades.</td></tr>`;
+}
+function renderEnt(){
+const E=S.entregas,cnt=k=>E.filter(e=>e.st==k).length;
+const ret=E.filter(e=>e.data&&e.ret).map(e=>dias(e.data,e.ret)).filter(n=>n>=0);
+$("eStats").innerHTML=`
+<div class="card stat"><div class="l">Entregas feitas</div><div class="v">${E.filter(e=>e.st!="elab").length}</div><div class="s">${cnt("elab")} em elaboração</div></div>
+<div class="card stat"><div class="l">Aguardando retorno</div><div class="v">${cnt("entregue")}</div><div class="s">Com o orientador</div></div>
+<div class="card stat"><div class="l">Com correções</div><div class="v">${cnt("correcoes")}</div><div class="s">Para você ajustar</div></div>
+<div class="card stat hl"><div class="l">Aprovadas</div><div class="v">${cnt("aprovado")}</div><div class="s">${ret.length?`Retorno médio em ${Math.round(ret.reduce((a,b)=>a+b,0)/ret.length)} dias`:"Sem datas de retorno ainda"}</div></div>`;
+const list=E.filter(e=>efl=="all"||(efl=="pend"?(e.st=="elab"||e.st=="correcoes"):e.st==efl))
+.slice().sort((a,b)=>((b.data||b.prazo||"")>(a.data||a.prazo||"")?1:-1));
+const h=hoje();
+$("eList").innerHTML=list.map(e=>{const st=E_ST[e.st]||E_ST.elab;const late=e.st=="elab"&&e.prazo&&e.prazo<h;
+const wait=e.st=="entregue"&&e.data?dias(e.data,h):null;
+const meta=[e.tipo,e.ver&&("versão "+e.ver),e.prazo&&("prazo "+fmtDia(e.prazo)),e.data&&("entregue em "+fmtDia(e.data)),e.ret&&("retorno em "+fmtDia(e.ret)),wait!=null&&wait>=0&&(wait==0?"com o orientador desde hoje":`há ${wait} dia${wait==1?"":"s"} com o orientador`)].filter(Boolean);
+const link=e.link?(/^https?:\/\//i.test(e.link)?`<a href="${esc(e.link)}" target="_blank" rel="noopener">abrir arquivo</a>`:esc(e.link)):"";
+return `<div class="ent" data-eid="${e.id}"><div><div class="nm">${esc(e.tit)}</div><div class="meta">${meta.map(m=>`<span>${esc(m)}</span>`).join("")}${link?`<span>${link}</span>`:""}</div></div>
+<div class="act"><div class="row" style="gap:6px">${late?'<span class="pill p-bad">Atrasada</span>':""}<span class="pill ${st[1]}">${st[0]}</span></div><div class="noprint"><button class="x" data-eed>Editar</button><button class="x del" data-edel>Excluir</button></div></div>
+${e.obs?`<div class="obs">${esc(e.obs)}</div>`:""}</div>`}).join("")
+||`<div class="empty">${E.length?"Nenhuma entrega neste filtro.":'Nenhuma entrega registrada. Clique em "+ Nova entrega" para começar.'}</div>`;
+}
+function renderDocs(){
+$("docs").innerHTML=docsFor().map(([sec,its])=>{const n=its.filter(it=>S.docs[it[0]]).length;
+return `<div class="card"><div class="ch"><strong>${esc(sec)}</strong><span class="pill ${n==its.length?"p-ok":"p-pl"}">${n}/${its.length}</span></div>
+${its.map(it=>`<label class="chk${S.docs[it[0]]?" on":""}"><input type="checkbox" data-doc="${it[0]}" ${S.docs[it[0]]?"checked":""}><div><div class="t">${esc(it[1])}</div>${it[2]?`<div class="w">${esc(it[2])}</div>`:""}</div></label>`).join("")}</div>`}).join("");
+}
+function fillInputs(){document.querySelectorAll("[data-k]").forEach(el=>{if(el===document.activeElement)return;const v=getK(el.dataset.k);el.value=v??""})}
+
+/* anexo + selects */
+$("anexo").innerHTML=`<div class="tbl" style="margin-top:8px"><table><tr><th>Atividade</th><th>Créditos</th></tr>${TIPOS.filter(t=>t[0]!="a6").map(t=>`<tr><td>${esc(t[2])}</td><td>${t[5]>1?`${t[4]} a cada ${t[5]} ${t[3]}`:`${t[4]} por item`}</td></tr>`).join("")}</table></div><p class="note">Ensino e orientação, atividade profissional e bancas/outras: no máximo 2 créditos em cada grupo.</p>`;
+$("fTipo").innerHTML=Object.entries(GRUPOS).map(([g,n])=>`<optgroup label="${n}">${TIPOS.filter(t=>String(t[1])==g).map(t=>`<option value="${t[0]}">${esc(t[2])}</option>`).join("")}</optgroup>`).join("");
+$("eTipo").innerHTML=E_TIPOS.map(t=>`<option>${t}</option>`).join("");
+$("eSt").innerHTML=Object.entries(E_ST).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("");
+function tipoUI(){const t=TIPO[$("fTipo").value];$("fQtdL").textContent=`Quantidade (${t[3]})`;
+$("formRule").textContent=t[5]>1?`${t[4]} crédito a cada ${t[5]} ${t[3]}`:t[4]?`${t[4]} crédito${t[4]>1?"s":""} por item`:"Escolha a faixa de SNIP quando souber";
+$("fQualis").closest("label").style.display=t[6]=="art"?"":"none";$("fDoc").closest("label").style.display=t[1]==1?"":"none"}
+$("fTipo").onchange=tipoUI;
+
+/* navegação */
+const VIEWS=["painel","dados","disciplinas","proficiencia","producao","entregas","documentos","requerimento","regras"];
+function go(v,scroll){if(!VIEWS.includes(v))v="painel";if(v=="proficiencia"&&lv()=="D")v="painel";view=v;
+document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id=="v-"+v));
+document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("on",a.dataset.v==v));
+if(scroll!==false)window.scrollTo(0,0)}
+window.addEventListener("hashchange",()=>go(location.hash.slice(1)));
+
+/* eventos gerais */
+document.addEventListener("input",e=>{const k=e.target.dataset?.k;if(!k)return;setK(k,e.target.value);save();
+if(e.target.tagName=="SELECT"||e.target.type=="date"||e.target.type=="month")render();else if(k=="perfil.nome"||k=="perfil.ra"){$("sNome").textContent=S.perfil.nome||"Seu nome"}});
+document.addEventListener("change",e=>{if(e.target.dataset?.k){save();render();return}
+const dk=e.target.dataset?.doc;if(dk){S.docs[dk]=e.target.checked;save();render()}});
+document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o&&o.dataset.open=="e"){setTimeout(()=>openE(),0)}});
+$("tb").addEventListener("change",e=>{const f=e.target.dataset.f;if(!f)return;const c=e.target.closest("tr").dataset.c;
+const r=S.disc[c]||(S.disc[c]={st:"",mf:"",fr:"",sem:""});r[f]=e.target.value.trim();
+if(f=="nota")r.nota=r.nota.replace(".",",");
+if((f=="mf"||f=="fr"||f=="sem"||f=="nota")&&r[f]&&!r.st)r.st="cursando";if(f=="mf"&&r.mf&&r.mf!="D"&&r.st=="cursando")r.st="concluida";
+save();render()});
+function tabs(id,cb){document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{document.querySelectorAll(`#${id} button`).forEach(x=>x.classList.toggle("on",x==b));cb(b.dataset.v)})}
+document.querySelectorAll("#lv button").forEach(b=>b.onclick=()=>{save();ROOT.nivel=b.dataset.v;S=ROOT[ROOT.nivel];closeP();closeE();save();render();go(view,false)});
+tabs("fl",v=>{fl=v;render()});tabs("pfl",v=>{pfl=v;render()});tabs("efl",v=>{efl=v;render()});
+$("q").oninput=()=>renderDisc(discCalc(),mediaMF());
+
+/* produção: form */
+function openP(){$("form").classList.add("open");$("fTit").focus()}
+function closeP(){editId=null;["fTit","fVeic","fLink","fAut"].forEach(x=>$(x).value="");$("fQtd").value=1;$("fAno").value=new Date().getFullYear();$("fSt").value="ok";$("fQualis").value="";$("fDoc").value="1";$("fVal").value="0";
+$("fAdd").textContent="Adicionar";$("formTit").textContent="Novo item";$("fErr").textContent="";$("form").classList.remove("open")}
+$("pNew").onclick=()=>{closeP();tipoUI();openP()};
+$("fCancel").onclick=closeP;
+$("fAdd").onclick=()=>{const tit=$("fTit").value.trim(),q=Number($("fQtd").value);
+if(!tit){$("fErr").textContent="Escreva um título ou descrição.";return}
+if(!(q>0)){$("fErr").textContent="A quantidade precisa ser maior que zero.";return}
+const old=editId?S.prod.find(p=>p.id==editId):null;
+const it={id:editId||uid(),dt:old?.dt||"",tit,tipo:$("fTipo").value,qtd:q,ano:$("fAno").value,st:$("fSt").value,veic:$("fVeic").value.trim(),qualis:$("fQualis").value,link:$("fLink").value.trim(),doc:$("fDoc").value,val:$("fVal").value=="1",aut:$("fAut").value.trim()};
+if(editId){const i=S.prod.findIndex(p=>p.id==editId);if(i>=0)S.prod[i]=it}else S.prod.push(it);
+save();closeP();render()};
+["fTit","fQtd"].forEach(x=>$(x).addEventListener("input",()=>$("fErr").textContent=""));
+$("ptb").addEventListener("click",e=>{const tr=e.target.closest("tr");if(!tr||!tr.dataset.id)return;const i=S.prod.findIndex(p=>p.id==tr.dataset.id);if(i<0)return;
+if(e.target.matches("[data-del]")){if(confirm("Excluir este item?")){S.prod.splice(i,1);save();render()}}
+else if(e.target.matches("[data-ed]")){const p=S.prod[i];closeP();editId=p.id;$("fTit").value=p.tit||"";$("fTipo").value=p.tipo;$("fQtd").value=p.qtd;$("fAno").value=p.ano||"";$("fSt").value=p.st;$("fVeic").value=p.veic||"";$("fQualis").value=p.qualis||"";$("fLink").value=p.link||"";$("fDoc").value=p.doc??"1";$("fVal").value=p.val?"1":"0";$("fAut").value=p.aut||"";
+tipoUI();$("fAdd").textContent="Salvar alterações";$("formTit").textContent="Editar item";openP();$("form").scrollIntoView({behavior:"smooth",block:"start"})}});
+$("ptb").addEventListener("change",e=>{if(!e.target.matches("[data-pv]"))return;const i=S.prod.findIndex(p=>p.id==e.target.closest("tr").dataset.id);if(i>=0){S.prod[i].val=e.target.checked;save();render()}});
+
+/* entregas: form */
+function openE(){$("eForm").classList.add("open");$("eTit").focus()}
+function closeE(){eEditId=null;["eTit","eVer","ePrazo","eData","eRet","eLink","eObs"].forEach(x=>$(x).value="");$("eTipo").selectedIndex=0;$("eSt").value="entregue";$("eData").value=hoje();
+$("eAdd").textContent="Adicionar";$("eFormTit").textContent="Nova entrega";$("eErr").textContent="";$("eForm").classList.remove("open")}
+$("eNew").onclick=()=>{closeE();openE()};
+$("eCancel").onclick=closeE;
+$("eSt").onchange=()=>{if($("eSt").value=="elab")$("eData").value="";else if(!$("eData").value)$("eData").value=hoje()};
+$("eAdd").onclick=()=>{const tit=$("eTit").value.trim();if(!tit){$("eErr").textContent="Escreva o que foi entregue.";return}
+const r=$("eRet").value,d=$("eData").value;if(r&&d&&r<d){$("eErr").textContent="A data do retorno não pode ser antes da entrega.";return}
+const it={id:eEditId||uid(),tit,tipo:$("eTipo").value,ver:$("eVer").value.trim(),st:$("eSt").value,prazo:$("ePrazo").value,data:d,ret:r,link:$("eLink").value.trim(),obs:$("eObs").value.trim()};
+if(eEditId){const i=S.entregas.findIndex(x=>x.id==eEditId);if(i>=0)S.entregas[i]=it}else S.entregas.push(it);
+save();closeE();render()};
+["eTit","eRet","eData"].forEach(x=>$(x).addEventListener("input",()=>$("eErr").textContent=""));
+$("eList").addEventListener("click",e=>{const row=e.target.closest("[data-eid]");if(!row)return;const i=S.entregas.findIndex(x=>x.id==row.dataset.eid);if(i<0)return;
+if(e.target.matches("[data-edel]")){if(confirm("Excluir esta entrega?")){S.entregas.splice(i,1);save();render()}}
+else if(e.target.matches("[data-eed]")){const x=S.entregas[i];closeE();eEditId=x.id;$("eTit").value=x.tit;$("eTipo").value=x.tipo;$("eVer").value=x.ver||"";$("eSt").value=x.st;$("ePrazo").value=x.prazo||"";$("eData").value=x.data||"";$("eRet").value=x.ret||"";$("eLink").value=x.link||"";$("eObs").value=x.obs||"";
+$("eAdd").textContent="Salvar alterações";$("eFormTit").textContent="Editar entrega";openE();$("eForm").scrollIntoView({behavior:"smooth",block:"start"})}});
+
+/* requerimento */
+const R_OPTS=[[1,"Alteração de Professor Orientador"],[2,"Alteração de Professor Co-orientador"],[3,"Solicitação de Co-orientação"],[4,"Declaração (especificar abaixo)"],[5,"Prorrogação (especificar)"],[6,"Desistência do Curso"],[7,"Matrícula na(s) Disciplina(s) abaixo indicada(s)"],[8,"Cancelamento da(s) Matrícula em Disciplina(s) abaixo indicadas"],[9,"Validação de Suficiência/Proficiência em Língua Inglesa"],[10,"Validação de Atividades complementares"],[11,"Validação de Estágio"],[12,"Convalidação da(s) Disciplina(s) abaixo indicada(s)"],[13,"Outros (especificar)"]];
+const MESX=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+function reqS(){S.req=S.req||{};const r=S.req;if(!Array.isArray(r.op))r.op=[];if(!r.incl)r.incl={};if(r.cid==null)r.cid=S.perfil.campus||"Dois Vizinhos";if(!r.data)r.data=hoje();if(r.esp==null)r.esp="";if(r.mot==null)r.mot="";return r}
+const elig=p=>{const t=TIPO[p.tipo];return t&&(t[1]==1?(p.st=="aceito"||p.st=="ok"):p.st=="ok")};
+function reqItems(){const r=reqS();const ord=Object.fromEntries(TIPOS.map((t,i)=>[t[0],i]));
+return S.prod.filter(p=>elig(p)&&!p.val&&r.incl[p.id]!==false).sort((a,b)=>ord[a.tipo]-ord[b.tipo]||(a.dt||"").localeCompare(b.dt||""))}
+function credGroups(items){const acc={};items.forEach(p=>{const t=TIPO[p.tipo];const f=(t[1]==1&&p.doc==="0")?0.5:1;acc[p.tipo]=(acc[p.tipo]||0)+Number(p.qtd||0)*f});
+const byT={},byG={1:0,2:0,3:0,4:0,5:0};Object.entries(acc).forEach(([k,u])=>{const t=TIPO[k];const c=t[5]>1?Math.floor(u/t[5]+1e-9)*t[4]:u*t[4];byT[k]={u,c};byG[t[1]]+=c});
+let tot=0;Object.keys(byG).forEach(g=>{tot+=CAP[g]?Math.min(CAP[g],byG[g]):byG[g]});return {byT,byG,tot}}
+function autoReq(op){const r=reqS();r.op=[op];const nome=S.perfil.nome||"";
+if(op==10){const it=reqItems(),cg=credGroups(it);
+r.esp=`Validação de atividades complementares conforme a Resolução PPGBIOTEC nº 23/2024 (Anexo I).\nRelação das atividades, em ordem numérica do Anexo I, e comprovantes em anexo.`;
+r.mot=`Eu, ${nome}, aluna do Mestrado do PPGBIOTEC, solicito a validação de ${fmt(cg.tot)} crédito(s) em atividades complementares, referentes às atividades realizadas a partir do meu ingresso no Programa, conforme a Resolução PPGBIOTEC nº 23/2024. As atividades estão relacionadas em ordem numérica, conforme o Anexo I, na relação anexa a este requerimento, acompanhadas dos respectivos certificados e declarações. O pedido conta com a anuência do(a) orientador(a).`}
+if(op==9){const pr=S.prof;r.esp=`Validação de suficiência/proficiência em língua inglesa.`;
+r.mot=`Solicito a validação da proficiência em língua inglesa, tendo sido aprovada no exame ${pr.prova||"________"}${pr.inst?`, da ${pr.inst}`:""}${pr.data?`, realizado em ${fmtDia(pr.data)}`:""}${pr.nota?`, com resultado ${pr.nota}`:""}. Segue anexa a declaração de aprovação.`}
+if(op==12){const ds=CAT.filter(d=>discOk(S.disc[d[0]]));
+r.esp=ds.map(d=>`${d[0]} – ${d[1]} (${d[2]} h, ${d[3]} créditos${S.disc[d[0]].mf?`, conceito ${S.disc[d[0]].mf}`:""}${S.disc[d[0]].sem?`, ${S.disc[d[0]].sem}`:""})`).join("\n")||"(nenhuma disciplina concluída marcada)";
+r.mot=`Solicito o aproveitamento/convalidação das disciplinas acima, cursadas no PPGBIOTEC na condição de aluna especial, conforme a Resolução PPGBIOTEC nº 23/2024 (art. 4º). Seguem anexos os comprovantes de conclusão.`}
+save();renderReq()}
+function renderReq(){const r=reqS();
+$("rOpts").innerHTML=R_OPTS.map(([n,t])=>`<label><input type="checkbox" data-rop="${n}" ${r.op.includes(n)?"checked":""}><span>${n}. ${esc(t)}</span></label>`).join("");
+const all=S.prod.filter(p=>elig(p)&&!p.val);
+$("rIncl").innerHTML=r.op.includes(10)?`<div class="ch" style="margin-top:6px"><strong style="font-size:14px">Atividades no anexo</strong><span class="mini">${all.length} disponíveis</span></div>${all.length?all.map(p=>`<label class="chk" style="padding:6px 0"><input type="checkbox" data-rin="${p.id}" ${r.incl[p.id]!==false?"checked":""}><div><div class="t" style="font-size:13px">${esc(p.tit)}</div><div class="w">${esc(TIPO[p.tipo][2])}${Number(p.qtd)>0?"":" · sem carga horária"}</div></div></label>`).join(""):`<div class="note">Nenhuma atividade concluída e ainda não validada.</div>`}`:"";
+["rEsp","rMot","rCid","rData"].forEach(id=>{const el=$(id);if(el!==document.activeElement)el.value={rEsp:r.esp,rMot:r.mot,rCid:r.cid,rData:r.data}[id]||""});
+const semH=r.op.includes(10)?reqItems().filter(p=>!(Number(p.qtd)>0)).length:0;
+$("rWarn").innerHTML=semH?`<div class="alert"><b>!</b><div>${semH} atividade${semH>1?"s":""} do anexo sem carga horária. Preencha em Publicações e atividades (Editar) para entrar na conta de créditos.</div></div>`:"";
+const cb=on=>`<i>${on?"X":""}</i>`;
+const d=r.data?r.data.split("-"):null;const dataTxt=d?`${esc(r.cid||"________")}, ${Number(d[2])} de ${MESX[Number(d[1])-1]} de ${d[0]}`:"";
+const espL=(r.esp||"").split("\n");while(espL.length<4)espL.push("");
+const motL=(r.mot||"").split("\n");
+let page=`<div class="sheet">
+<div class="hd"><div class="lg">UTFPR</div><div>Ministério da Educação<br>Universidade Tecnológica Federal do Paraná<br>Campus Ponta Grossa<br>Diretoria de Pesquisa e Pós-Graduação</div></div>
+<div class="ln"><b>NOME:</b><span>${esc(S.perfil.nome||"")}</span></div>
+<div class="ln"><b>R.A.:</b><span>${esc(S.perfil.ra||"")}</span></div>
+<div class="box"><div style="margin-bottom:4px">CURSO:</div>
+<div class="cbrow"><span class="cb">${cb(lv()=="M")} MESTRADO</span><span class="cb">${cb(lv()=="D")} DOUTORADO</span><span class="cb">${cb(false)} PÓS-DOUTORADO</span></div>
+<div class="cbrow">${["PPGECT","PPGEP","PPGEE","PPGEM","PPGCC","PPGEQ"].map(x=>`<span class="cb">${cb(false)} ${x}</span>`).join("")}<span class="cb">${cb(true)} PPGBiotec</span></div></div>
+<div class="opts">${[1,8,2,9,3,10,4,11,5,12,6,13,7].map(n=>`<span class="cb"><small>${n}</small>${cb(r.op.includes(n))} ${esc(R_OPTS[n-1][1])}</span>`).join("")}</div>
+<div class="lines">${espL.map(l=>`<p>${esc(l)}</p>`).join("")}</div>
+<h4>MOTIVO/JUSTIFICATIVA (<em>Obs.: Anexar documentação comprobatória quando solicitado</em>)</h4>
+<div class="lines">${motL.map(l=>`<p>${esc(l)}</p>`).join("")}<p></p><p></p></div>
+<div class="foot"><div>Nestes termos, pede deferimento.<br>${dataTxt}<div class="sig">Assinatura do Aluno</div></div>
+<div><span class="cb">${cb(false)} Deferido</span><br><span class="cb" style="margin-top:6px">${cb(false)} Indeferido</span><div class="sig">Orientador(a)</div></div></div>
+</div>`;
+if(r.op.includes(10)){const it=reqItems(),cg=credGroups(it);
+const rows=[];let last=null;it.forEach(p=>{const t=TIPO[p.tipo];
+rows.push(`<tr><td>${esc(t[2].split(" ")[0])}</td><td>${esc(p.tit)}${p.veic?`<br><span style="font-size:10px">${esc(p.veic)}</span>`:""}</td><td>${p.dt?fmtDia(p.dt):esc(p.ano||"")}</td><td>${Number(p.qtd)>0?`${esc(p.qtd)} ${t[3]}`:"—"}</td></tr>`)});
+const sub=Object.entries(cg.byT).map(([k,v])=>{const t=TIPO[k];return `<tr><td>${esc(t[2].split(" ")[0])}</td><td>${esc(t[2].replace(/^\S+\s/,""))}</td><td>${fmt(v.u)} ${t[3]} (${t[5]>1?`1 a cada ${t[5]}`:`${t[4]} por item`})</td><td>${fmt(v.c)}</td></tr>`}).join("");
+const capN=[3,4,5].filter(g=>cg.byG[g]>2).map(g=>GRUPOS[g]);
+page+=`<div class="sheet">
+<div class="hd"><div class="lg">UTFPR</div><div>PPGBIOTEC — Anexo ao Requerimento geral<br>Relação de atividades complementares (Resolução nº 23/2024, Anexo I)<br>${esc(S.perfil.nome||"")}${S.perfil.ra?` — RA ${esc(S.perfil.ra)}`:""}</div></div>
+<table><tr><th style="width:52px">Item</th><th>Atividade / comprovante</th><th style="width:80px">Data</th><th style="width:90px">Quantidade</th></tr>${rows.join("")||`<tr><td colspan="4">Nenhuma atividade selecionada.</td></tr>`}</table>
+<h4 style="text-decoration:none;text-align:left;margin-top:18px">Resumo dos créditos</h4>
+<table><tr><th style="width:52px">Item</th><th>Tipo</th><th>Total</th><th style="width:70px">Créditos</th></tr>${sub}
+<tr class="tot"><td colspan="3">Total solicitado${capN.length?` (aplicado o limite de 2 créditos em: ${capN.join(", ")})`:""}</td><td>${fmt(cg.tot)}</td></tr></table>
+<p style="font-size:10.5px;margin-top:10px">Publicações sem orientador ou docente permanente contadas pela metade. Comprovantes anexados na mesma ordem desta relação.</p>
+<div class="foot" style="grid-template-columns:1fr 1fr"><div><div class="sig">Assinatura do(a) aluno(a)</div></div><div><div class="sig">De acordo — Orientador(a)</div></div></div>
+</div>`}
+$("rPaper").innerHTML=page}
+document.querySelectorAll("[data-rq]").forEach(b=>b.onclick=()=>autoReq(Number(b.dataset.rq)));
+$("rOpts").addEventListener("change",e=>{const n=Number(e.target.dataset.rop);if(!n)return;const r=reqS();r.op=e.target.checked?[...new Set([...r.op,n])]:r.op.filter(x=>x!=n);save();renderReq()});
+$("rIncl").addEventListener("change",e=>{const id=e.target.dataset.rin;if(!id)return;reqS().incl[id]=e.target.checked;save();renderReq()});
+[["rEsp","esp"],["rMot","mot"],["rCid","cid"],["rData","data"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{reqS()[k]=e.target.value;save();renderReq()}));
+$("rPrint").onclick=()=>{document.body.classList.add("printreq");window.print()};
+window.addEventListener("afterprint",()=>document.body.classList.remove("printreq"));
+
+/* exportar */
+function dl(name,data,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const csvRow=r=>r.map(x=>`"${String(x??"").replace(/"/g,'""')}"`).join(";");
+$("csv").onclick=()=>{const strip=h=>String(h).replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+const L=[["Acompanhamento PPGBIOTEC"],["Nome",S.perfil.nome],["RA",S.perfil.ra],["Nível",lv()=="M"?"Mestrado":"Doutorado"],["Orientador(a)",S.perfil.orientador],["Ingresso",S.perfil.ingresso],[],
+["DISCIPLINAS"],["Código","Disciplina","Conta como","CH","Créditos","Status","Semestre","MF","Conceito","Freq (%)"]];
+CAT.forEach(d=>{const r=S.disc[d[0]];if(!r||!r.st)return;L.push([d[0],d[1],asWhat(d)=="ob"?"Obrigatória":"Optativa",d[2],d[3],STL[r.st],r.sem,r.nota,r.mf,r.fr])});
+if(lv()=="M")L.push([],["PROFICIÊNCIA",S.prof.st,S.prof.prova,S.prof.inst,S.prof.data,S.prof.nota]);
+L.push([],["PUBLICAÇÕES E ATIVIDADES"],["Título","Tipo","Quantidade","Ano","Situação","Veículo","Qualis","Com docente","Validado","Créditos","Link","Autores"]);
+S.prod.forEach(p=>L.push([p.tit,TIPO[p.tipo]?.[2],p.qtd,p.ano,ST_P[p.st],p.veic,p.qualis,p.doc==="0"?"Não":"Sim",p.val?"Sim":"Não",strip(itemCred(p)),p.link,p.aut]));
+L.push([],["ENTREGAS AO ORIENTADOR"],["O que","Tipo","Versão","Situação","Prazo","Entregue em","Retorno em","Retorno / correções","Link"]);
+S.entregas.forEach(e=>L.push([e.tit,e.tipo,e.ver,E_ST[e.st]?.[0],fmtDia(e.prazo),fmtDia(e.data),fmtDia(e.ret),e.obs,e.link]));
+dl("meu-acompanhamento-ppgbiotec.csv","﻿"+L.map(csvRow).join("\n"),"text/csv")};
+$("exp").onclick=()=>dl(`backup-acompanhamento-${hoje()}.json`,JSON.stringify(ROOT,null,1),"application/json");
+$("imp").onclick=()=>$("file").click();
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o||typeof o!=="object")throw 0;
+if(o.M||o.D){ROOT={v:3,nivel:o.nivel=="D"?"D":"M",M:o.M,D:o.D,seeded:o.seeded}}
+else if(o.d&&!o.disc){ROOT=fromV2({perfil:{},disc:o.d})}
+else{if(!o.perfil||!o.disc)throw 0;ROOT=fromV2(o)}
+fixRoot();S=ROOT[ROOT.nivel];save();render();go(view,false)}catch(_){alert("Arquivo de backup inválido.")}});e.target.value=""};
+$("prt").onclick=()=>window.print();
+$("rst").onclick=()=>{if(confirm("Apagar todos os seus dados desta página (mestrado e doutorado)? Exporte um backup antes se quiser guardar.")){ROOT=fromV2(NOVO());fixRoot();S=ROOT.M;save();closeP();closeE();render();go("painel")}};
+
+save();closeP();closeE();tipoUI();render();go(location.hash.slice(1)||"painel");
+</script>
+</body>
+</html>
